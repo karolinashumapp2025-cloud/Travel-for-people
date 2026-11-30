@@ -14,6 +14,8 @@
   --color-overlay: rgba(20, 24, 10, 0.6);
   --color-rating: #f5b400;
   --color-focus: #2f5dcc;
+  --color-success: #2e7d32; /* статус «вкладаєтесь у бюджет» (контраст з білим 5.1:1) */
+  --color-danger: #b3261e; /* статус «не вистачає», помилки полів (контраст з білим 6.5:1) */
 
   /* --- Typography --- */
   --font-heading: "Poppins", "Segoe UI", Arial, sans-serif;
@@ -1135,5 +1137,60 @@ button {
   }
   .section-title {
     font-size: 1.7rem;
+  }
+}
+
+/* ===== Вбудовані iframe (відео в «Послугах», карта у футері) =====
+   Класи були в HTML, але без стилів iframe мав розмір браузера за
+   замовчуванням (300×150) і вилазив за межі вузької колонки футера. */
+.embed {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.embed--video {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  max-width: 960px;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.embed--map {
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
+
+/* ===== Калькулятор: підсвічування суми після «Розрахувати вартість» ===== */
+@keyframes calc-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(103, 117, 58, 0.55);
+    transform: scale(1);
+  }
+  30% {
+    box-shadow: 0 0 0 10px rgba(103, 117, 58, 0.18);
+    transform: scale(1.04);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(103, 117, 58, 0);
+    transform: scale(1);
+  }
+}
+
+.calc-flash {
+  border-radius: var(--radius-md);
+  animation: calc-flash 1.2s ease-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calc-flash {
+    animation: none;
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
   }
 }
