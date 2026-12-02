@@ -1,5 +1,6 @@
 # Налаштування публікації Travel for people на Netlify.
-# Сайт статичний (HTML + Tailwind Play CDN з локальної копії + CSS), npm-залежностей немає:
+# Сайт статичний (HTML + зібраний Tailwind CSS + CSS). CSS збирається локально (npm run build:css)
+# і зберігається в репозиторії, тож на хостингу npm-залежності не потрібні:
 # «збірка» лише копіює файли сайту в dist/, щоб звітні скриншоти
 # та службові файли не потрапили на публічний сайт.
 
@@ -13,16 +14,27 @@
 # Заголовки безпеки для всіх сторінок.
 # CSP дозволяє лише джерела, які сайт справді використовує:
 #   скрипти  — свій домен + jsDelivr (Swiper, Typed.js, Fancybox; усі з SRI);
-#   стилі    — свій домен, Google Fonts, cdnjs (Font Awesome), jsDelivr;
-#              'unsafe-inline' потрібен Tailwind Play, який вставляє <style> на льоту;
+#   стилі    — свій домен і jsDelivr (Swiper, Fancybox); шрифти й іконки — локально;
+#              'unsafe-inline' — для inline-стилів, які ставлять Swiper і Fancybox;
 #   запити   — лише API курсів НБУ;
 #   фрейми   — відео з Google Drive і Google Maps.
 # 'unsafe-inline' у script-src — через вбудовані скрипти в index.html
-# (конфіг Tailwind, меню, слайдер); прибрати можна, винісши їх у файли.
+# (меню, слайдер, Typed.js, Fancybox); прибрати можна, винісши їх у файли.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://bank.gov.ua; frame-src https://drive.google.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data:; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://bank.gov.ua; frame-src https://drive.google.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+# Шрифти та підмножина Font Awesome не змінюються — довге кешування
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

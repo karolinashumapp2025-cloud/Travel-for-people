@@ -12,7 +12,7 @@
   --color-text-inverse-muted: rgba(255, 255, 255, 0.85);
   --color-border-inverse: rgba(255, 255, 255, 0.15);
   --color-overlay: rgba(20, 24, 10, 0.6);
-  --color-rating: #f5b400;
+  --color-rating: #b98300; /* зірки: 3.3:1 на білому (WCAG 1.4.11) */
   --color-focus: #2f5dcc;
   --color-success: #2e7d32; /* статус «вкладаєтесь у бюджет» (контраст з білим 5.1:1) */
   --color-danger: #b3261e; /* статус «не вистачає», помилки полів (контраст з білим 6.5:1) */
@@ -1193,4 +1193,101 @@ button {
     outline: 3px solid var(--color-primary);
     outline-offset: 4px;
   }
+}
+
+/* ===== Відео: постер замість iframe до першого кліку ===== */
+.video-facade {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+}
+
+.video-facade__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-facade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+  transition: background 0.2s ease;
+}
+
+.video-facade:hover::after {
+  background: rgba(20, 24, 10, 0.5);
+}
+
+.video-facade__play {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: 1.5rem;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+}
+
+.video-facade:hover .video-facade__play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.video-facade__label {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-inverse);
+}
+
+.video-facade:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+/* ===== Відгуки: пагінація з цілями ≥ 24 px між центрами (WCAG 2.5.8) ===== */
+.reviews-swiper {
+  --swiper-pagination-bullet-horizontal-gap: 8px;
+}
+
+/* Кнопка паузи автопрокрутки відгуків (WCAG 2.2.2) */
+.reviews-pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-primary-strong);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.reviews-pause:hover {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.reviews-pause:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }

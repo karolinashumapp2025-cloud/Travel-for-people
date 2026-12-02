@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Travel for people — планування подорожей за</title>
+    <title>Travel for people — планування подорожей за бюджетом</title>
     <meta
       name="description"
       content="Travel for people — плануй подорож за своїм бюджетом: транспорт, житло та напрямки в одному місці."
@@ -20,98 +20,45 @@
       property="og:description"
       content="Плануй подорож за своїм бюджетом: транспорт, житло та напрямки в одному місці."
     />
+    <meta property="og:url" content="https://travel-for-people.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://travel-for-people.vercel.app/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="canonical" href="https://travel-for-people.vercel.app/" />
 
-    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
 
-    <!-- Google Fonts: Poppins (заголовки) + Inter (основний текст) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- LCP-зображення першого екрана: починаємо завантаження якомога раніше -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      href="assets/images/hero-banner.webp"
+      type="image/webp"
+      fetchpriority="high"
     />
 
-    <!-- Іконковий шрифт Font Awesome 6 -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-      integrity="sha384-h/hnnw1Bi4nbpD6kE7nYfCXzovi622sY5WBxww8ARKwpdLj5kUWjRuyiXaD1U2JT"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
+    <!-- Шрифти Poppins + Inter та іконки Font Awesome — локально:
+         без ланцюжка запитів до сторонніх доменів перед першим відмальовуванням.
+         Font Awesome — підмножина лише з іконками, які використовує сайт. -->
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="assets/vendor/fontawesome/fa-subset.css" />
 
-    <!-- Swiper.js v11 CSS (слайдер відгуків) -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css"
-      integrity="sha384-IFb872aCXZQb6BKRUHmGn0YHKnFl4ylZjkgVRRyMTEQ5bjo/H6xFUiLJm6opOO66"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-
-    <!-- Fancybox v5 CSS (лайтбокс галереї) -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css"
-      integrity="sha384-qlUhevqmCF5AxtnfkF0zXJClBzA6GJuX/UrLejCfE61bBGt+zo/My0AJ+ojVmUSb"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-
-    <!-- Tailwind CSS (Play CDN), закріплена версія 3.4.17 — локальна копія.
-         cdn.tailwindcss.com не дає CORS, тож SRI там неможливий; локальний файл
-         не зміниться без нашого відома. Оновлення: скачати нову версію в assets/vendor. -->
-    <script src="assets/vendor/tailwindcss-play-3.4.17.js"></script>
-    <!-- Дизайн-система з ЛР №4 перенесена у тему Tailwind -->
-    <script>
-      tailwind.config = {
-        // Класи, які додає лише JS калькулятора (стан помилки / бюджету)
-        safelist: [
-          "hidden",
-          "font-medium",
-          "text-sm",
-          "text-xs",
-          "text-ink",
-          "text-ink-muted",
-          "text-brand",
-          "text-danger",
-          "text-success",
-          "bg-danger",
-          "bg-success",
-        ],
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                DEFAULT: "#67753a",
-                hover: "#556130",
-                strong: "#596530",
-              },
-              cream: { DEFAULT: "#f5f3e6", muted: "#efeddc" },
-              ink: { DEFAULT: "#28301c", muted: "#63675a" },
-              rating: "#f5b400",
-              focus: "#2f5dcc",
-              success: "#2e7d32",
-              danger: "#b3261e",
-            },
-            fontFamily: {
-              heading: ["Poppins", "Segoe UI", "Arial", "sans-serif"],
-              sans: ["Inter", "system-ui", "Segoe UI", "Arial", "sans-serif"],
-            },
-            borderRadius: { card: "18px", panel: "28px" },
-            boxShadow: {
-              header: "0 2px 12px rgba(0, 0, 0, 0.06)",
-              card: "0 10px 30px rgba(40, 48, 28, 0.07)",
-              floating: "0 20px 50px rgba(40, 48, 28, 0.18)",
-            },
-            maxWidth: { container: "1240px" },
-          },
-        },
-      };
-    </script>
+    <!-- Swiper.js v11 і Fancybox v5 (CSS + JS) підключаються після події load:
+         див. window.loadAfterPageLoad наприкінці сторінки -->
+    <noscript>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css" />
+    </noscript>
 
     <!-- Власні стилі: лише те, що недоцільно робити утилітами -->
     <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Tailwind CSS 3.4.17, зібраний заздалегідь (npm run build:css).
+         Тема дизайн-системи — у tailwind/landing.config.js.
+         Підключено після style.css: такий самий порядок каскаду, як був з Play CDN. -->
+    <link rel="stylesheet" href="css/tailwind.css" />
   </head>
   <body
     class="bg-cream font-sans text-base leading-normal text-ink antialiased"
@@ -134,7 +81,7 @@
           class="flex min-w-0 items-center gap-2 rounded-lg font-heading text-base font-bold text-brand-strong sm:gap-2.5 sm:text-lg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus"
         >
           <img
-            src="assets/images/logo.svg"
+            src="assets/images/logo.webp"
             alt=""
             width="34"
             height="34"
@@ -379,7 +326,7 @@
           </div>
 
           <img
-            src="assets/images/hero-banner.svg"
+            src="assets/images/hero-banner.webp"
             alt="Ілюстрація: застосунок для планування подорожі з квитками та житлом, літак і валіза"
             width="524"
             height="294"
@@ -673,14 +620,29 @@
 
           <!-- Відео-презентація: розміри та адаптивність — у .embed / .embed--video (css/style.css) -->
           <figure class="mt-10 lg:mt-12">
-            <iframe
-              src="https://drive.google.com/file/d/1gYfdutLUIl_tTEFNfxQY0inW8bb86msi/preview"
-              title="Відео: можливості сервісу Travel for people"
-              loading="lazy"
-              allow="fullscreen"
-              allowfullscreen
-              class="embed embed--video"
-            ></iframe>
+            <!-- Плеєр Google Drive вантажиться лише після кліку: до цього сторінка
+                 не отримує сторонніх cookie від drive.google.com (Lighthouse Best Practices).
+                 Кнопку на iframe замінює скрипт наприкінці сторінки. -->
+            <button
+              type="button"
+              class="embed embed--video video-facade group"
+              data-video-src="https://drive.google.com/file/d/1gYfdutLUIl_tTEFNfxQY0inW8bb86msi/preview"
+              data-video-title="Відео: можливості сервісу Travel for people"
+            >
+              <img
+                src="assets/images/hero-banner.webp"
+                alt=""
+                width="524"
+                height="294"
+                loading="lazy"
+                decoding="async"
+                class="video-facade__poster"
+              />
+              <span class="video-facade__play" aria-hidden="true">
+                <i class="fa-solid fa-play"></i>
+              </span>
+              <span class="video-facade__label">Дивитись відео</span>
+            </button>
             <figcaption class="mt-3 text-center text-sm text-ink-muted">
               Подивись, як Travel for people допомагає спланувати подорож.
             </figcaption>
@@ -872,7 +834,7 @@
                 >
                   <span
                     id="calc-mode-step"
-                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong"
                     aria-hidden="true"
                     >1</span
                   >
@@ -936,7 +898,7 @@
                 >
                   <span
                     id="calc-destination-step"
-                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong"
                     aria-hidden="true"
                     >2</span
                   >
@@ -1007,7 +969,7 @@
                 >
                   <span
                     id="calc-counts-step"
-                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong"
                     aria-hidden="true"
                     >3</span
                   >
@@ -1128,7 +1090,7 @@
                 >
                   <span
                     id="calc-transport-step"
-                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong"
                     aria-hidden="true"
                     >4</span
                   >
@@ -1236,7 +1198,7 @@
                 >
                   <span
                     id="calc-stay-step"
-                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong"
                     aria-hidden="true"
                     >5</span
                   >
@@ -1314,7 +1276,7 @@
                 >
                   <span
                     id="calc-extras-step"
-                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong"
                     aria-hidden="true"
                     >6</span
                   >
@@ -1391,7 +1353,7 @@
                 >
                   <span
                     id="calc-budget-step"
-                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong"
                     aria-hidden="true"
                     >7</span
                   >
@@ -1659,10 +1621,8 @@
                     href="#calculator"
                     data-search-mode="full"
                     data-destination="Прага"
-                    aria-label="Спланувати подорож до Праги"
                     class="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-brand px-5 py-2.5 font-heading text-sm font-semibold text-brand transition duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-95"
-                  >
-                    Спланувати
+                  >Спланувати<span class="sr-only"> подорож до Праги</span>
                   </a>
                 </div>
               </div>
@@ -1709,10 +1669,8 @@
                     href="#calculator"
                     data-search-mode="full"
                     data-destination="Рим"
-                    aria-label="Спланувати подорож до Риму"
                     class="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-brand px-5 py-2.5 font-heading text-sm font-semibold text-brand transition duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-95"
-                  >
-                    Спланувати
+                  >Спланувати<span class="sr-only"> подорож до Риму</span>
                   </a>
                 </div>
               </div>
@@ -1759,10 +1717,8 @@
                     href="#calculator"
                     data-search-mode="full"
                     data-destination="Барселона"
-                    aria-label="Спланувати подорож до Барселони"
                     class="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-brand px-5 py-2.5 font-heading text-sm font-semibold text-brand transition duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-95"
-                  >
-                    Спланувати
+                  >Спланувати<span class="sr-only"> подорож до Барселони</span>
                   </a>
                 </div>
               </div>
@@ -1809,10 +1765,8 @@
                     href="#calculator"
                     data-search-mode="full"
                     data-destination="Краків"
-                    aria-label="Спланувати подорож до Кракова"
                     class="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-brand px-5 py-2.5 font-heading text-sm font-semibold text-brand transition duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-95"
-                  >
-                    Спланувати
+                  >Спланувати<span class="sr-only"> подорож до Кракова</span>
                   </a>
                 </div>
               </div>
@@ -1847,13 +1801,13 @@
 
           <div class="travel-gallery mt-10 lg:mt-12">
             <a
-              href="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1600&q=80"
+              href="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1600&q=80&auto=format"
               data-fancybox="travel-gallery"
               data-caption="Вілла в тропіках — номер з дерев'яним декором і виходом у сад"
               class="gallery-item gallery-item--featured group"
             >
               <img
-                src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900&q=75"
+                src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900&q=75&auto=format"
                 alt="Номер вілли з великим ліжком, дерев'яними меблями та вікном у тропічний сад"
                 width="900"
                 height="600"
@@ -1866,13 +1820,13 @@
             </a>
 
             <a
-              href="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1600&q=80"
+              href="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1600&q=80&auto=format"
               data-fancybox="travel-gallery"
               data-caption="Класичний готель у центрі міста — просторий номер з вітальнею"
               class="gallery-item group"
             >
               <img
-                src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=700&q=75"
+                src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=700&q=75&auto=format"
                 alt="Готельний номер у класичному стилі з диваном, торшером і двоспальним ліжком"
                 width="700"
                 height="525"
@@ -1885,13 +1839,13 @@
             </a>
 
             <a
-              href="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600&q=80"
+              href="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600&q=80&auto=format"
               data-fancybox="travel-gallery"
               data-caption="Квартира в старому місті — кухня-вітальня для всієї родини"
               class="gallery-item group"
             >
               <img
-                src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=75"
+                src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=75&auto=format"
                 alt="Світла квартира з кухнею, обіднім столом, червоним кріслом і великим вікном"
                 width="700"
                 height="467"
@@ -2020,7 +1974,7 @@
                           class="mt-6 flex items-center gap-4 border-t border-cream-muted pt-5"
                         >
                           <img
-                            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=face&q=80"
+                            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=face&q=80&auto=format"
                             alt=""
                             width="48"
                             height="48"
@@ -2061,7 +2015,7 @@
                           class="mt-6 flex items-center gap-4 border-t border-cream-muted pt-5"
                         >
                           <img
-                            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=face&q=80"
+                            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=face&q=80&auto=format"
                             alt=""
                             width="48"
                             height="48"
@@ -2104,7 +2058,7 @@
                           class="mt-6 flex items-center gap-4 border-t border-cream-muted pt-5"
                         >
                           <img
-                            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&h=120&fit=crop&crop=face&q=80"
+                            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&h=120&fit=crop&crop=face&q=80&auto=format"
                             alt=""
                             width="48"
                             height="48"
@@ -2144,7 +2098,7 @@
                           class="mt-6 flex items-center gap-4 border-t border-cream-muted pt-5"
                         >
                           <img
-                            src="https://images.unsplash.com/photo-1506794778202-cad84cf4531c?w=120&h=120&fit=crop&crop=face&q=80"
+                            src="https://images.unsplash.com/photo-1506794778202-cad84cf4531c?w=120&h=120&fit=crop&crop=face&q=80&auto=format"
                             alt=""
                             width="48"
                             height="48"
@@ -2187,7 +2141,7 @@
                           class="mt-6 flex items-center gap-4 border-t border-cream-muted pt-5"
                         >
                           <img
-                            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop&crop=face&q=80"
+                            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop&crop=face&q=80&auto=format"
                             alt=""
                             width="48"
                             height="48"
@@ -2230,7 +2184,7 @@
                           class="mt-6 flex items-center gap-4 border-t border-cream-muted pt-5"
                         >
                           <img
-                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face&q=80"
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face&q=80&auto=format"
                             alt=""
                             width="48"
                             height="48"
@@ -2255,8 +2209,15 @@
                 </div>
 
                 <!-- Стрілки навігації: поза каруселлю, щоб не перекривати картки -->
-                <div class="swiper-button-prev reviews-nav"></div>
-                <div class="swiper-button-next reviews-nav"></div>
+                <button type="button" class="swiper-button-prev reviews-nav" aria-label="Попередній відгук"></button>
+                <button type="button" class="swiper-button-next reviews-nav" aria-label="Наступний відгук"></button>
+              </div>
+              <!-- Автопрокрутку можна зупинити (WCAG 2.2.2) -->
+              <div class="mt-4 flex justify-center">
+                <button type="button" class="reviews-pause" data-reviews-pause>
+                  <i class="fa-solid fa-pause" aria-hidden="true"></i>
+                  <span data-reviews-pause-text>Зупинити автопрокрутку</span>
+                </button>
               </div>
             </div>
           </div>
@@ -2273,7 +2234,10 @@
             <img
               src="assets/images/cta-banner.webp"
               alt=""
+              width="1430"
+              height="527"
               loading="lazy"
+              decoding="async"
               class="absolute inset-0 h-full w-full object-cover"
             />
             <div class="relative z-[2] max-w-xl">
@@ -2319,7 +2283,7 @@
             class="inline-flex items-center gap-2.5 rounded-lg font-heading text-lg font-bold text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             <img
-              src="assets/images/logo.svg"
+              src="assets/images/logo.webp"
               alt=""
               width="30"
               height="30"
@@ -2556,22 +2520,87 @@
       mobileMenu.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => setMenu(false));
       });
+      // Esc закриває меню й повертає фокус на кнопку
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+        setMenu(false);
+        menuToggle.focus();
+      });
+
+      // Відео: iframe Google Drive створюємо лише після кліку по постеру
+      document.querySelectorAll("[data-video-src]").forEach((poster) => {
+        poster.addEventListener("click", () => {
+          const frame = document.createElement("iframe");
+          frame.src = poster.dataset.videoSrc;
+          frame.title = poster.dataset.videoTitle;
+          frame.allow = "fullscreen";
+          frame.allowFullscreen = true;
+          frame.className = "embed embed--video";
+          poster.replaceWith(frame);
+          frame.focus();
+        });
+      });
 
       // Посилання data-search-mode і Швидкий старт обробляє assets/js/quick-start.js
+
+      // Бібліотеки з CDN (Swiper, Typed.js, Fancybox) завантажуються після події load:
+      // вони не потрібні для першого відмальовування і не конкурують з ним за мережу.
+      window.loadAfterPageLoad = function (assets, init) {
+        const start = () => {
+          const pending = assets.map(
+            (asset) =>
+              new Promise((resolve) => {
+                const isCss = asset.src.endsWith(".css");
+                const node = document.createElement(isCss ? "link" : "script");
+                if (isCss) {
+                  node.rel = "stylesheet";
+                  node.href = asset.src;
+                } else {
+                  node.src = asset.src;
+                }
+                node.integrity = asset.integrity;
+                node.crossOrigin = "anonymous";
+                node.referrerPolicy = "no-referrer";
+                node.onload = node.onerror = resolve;
+                // CSS бібліотек — перед стилями сайту, щоб власні стилі їх перекривали
+                const firstStyle = document.head.querySelector('link[rel="stylesheet"], style');
+                if (isCss && firstStyle) document.head.insertBefore(node, firstStyle);
+                else document.head.append(node);
+              }),
+          );
+          Promise.all(pending).then(init);
+        };
+        // Чекаємо і події load, і першого відмальовування (FCP)
+        const loaded = new Promise((resolve) => {
+          if (document.readyState === "complete") resolve();
+          else window.addEventListener("load", resolve, { once: true });
+        });
+        const painted = new Promise((resolve) => {
+          if (!("PerformanceObserver" in window)) return resolve();
+          const fallback = setTimeout(resolve, 3000);
+          try {
+            new PerformanceObserver((list, observer) => {
+              if (list.getEntriesByName("first-contentful-paint").length) {
+                observer.disconnect();
+                clearTimeout(fallback);
+                resolve();
+              }
+            }).observe({ type: "paint", buffered: true });
+          } catch {
+            resolve();
+          }
+        });
+        Promise.all([loaded, painted]).then(() => setTimeout(start, 0));
+      };
     </script>
 
-    <!-- Swiper.js v11 JS + ініціалізація слайдера відгуків -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"
-      integrity="sha384-JiF4eFN9V3I2Fry7TzFM3XKdq0P3abiVxpOeHjGz4cwvas+uNg6pFWVmuD6MKXqG"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
+    <!-- Swiper.js v11: ініціалізація слайдера відгуків (бібліотека завантажується після load) -->
     <script>
-      document.addEventListener("DOMContentLoaded", () => {
+      loadAfterPageLoad([{ src: "https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css", integrity: "sha384-IFb872aCXZQb6BKRUHmGn0YHKnFl4ylZjkgVRRyMTEQ5bjo/H6xFUiLJm6opOO66" }, { src: "https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js", integrity: "sha384-JiF4eFN9V3I2Fry7TzFM3XKdq0P3abiVxpOeHjGz4cwvas+uNg6pFWVmuD6MKXqG" }], () => {
         if (typeof Swiper === "undefined") return;
 
-        new Swiper(".reviews-swiper", {
+        const reviews = new Swiper(".reviews-swiper", {
           // Нескінченна прокрутка
           loop: true,
 
@@ -2617,18 +2646,27 @@
             lastSlideMessage: "Це останній відгук",
           },
         });
+
+        // Пауза / відновлення автопрокрутки (WCAG 2.2.2)
+        const pauseButton = document.querySelector("[data-reviews-pause]");
+        if (pauseButton) {
+          const pauseIcon = pauseButton.querySelector("i");
+          const pauseText = pauseButton.querySelector("[data-reviews-pause-text]");
+          pauseButton.addEventListener("click", () => {
+            const running = reviews.autoplay.running;
+            if (running) reviews.autoplay.stop();
+            else reviews.autoplay.start();
+            pauseText.textContent = running ? "Увімкнути автопрокрутку" : "Зупинити автопрокрутку";
+            pauseIcon.classList.toggle("fa-pause", !running);
+            pauseIcon.classList.toggle("fa-play", running);
+          });
+        }
       });
     </script>
 
-    <!-- Typed.js + ефект друку тексту в Hero-секції -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"
-      integrity="sha384-cMrTlShXEGSdSFA359p+3aVUxK/R+0TAfbRZMcTlAn8yqzxEDj05QsS65nTFMMj4"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
+    <!-- Typed.js: ефект друку тексту в Hero-секції (бібліотека завантажується після load) -->
     <script>
-      document.addEventListener("DOMContentLoaded", () => {
+      loadAfterPageLoad([{ src: "https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js", integrity: "sha384-cMrTlShXEGSdSFA359p+3aVUxK/R+0TAfbRZMcTlAn8yqzxEDj05QsS65nTFMMj4" }], () => {
         const typedTarget = document.getElementById("typed-text");
         if (!typedTarget) return;
 
@@ -2654,22 +2692,20 @@
           typeSpeed: 70, // Швидкість друку, мс на символ
           backSpeed: 40, // Швидкість стирання, мс на символ
           backDelay: 1600, // Пауза перед стиранням готової фрази, мс
-          loop: true, // Нескінченний цикл друку/стирання
+          loop: false, // Один прохід: анімація зупиняється на останній фразі (WCAG 2.2.2)
           showCursor: true, // Показувати курсор
           cursorChar: "|", // Символ курсора
+          // Після останньої фрази прибираємо курсор, щоб він не блимав безкінечно
+          onComplete: (self) => {
+            if (self.cursor) self.cursor.remove();
+          },
         });
       });
     </script>
 
-    <!-- Fancybox v5 JS + ініціалізація галереї інтер'єрів -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"
-      integrity="sha384-BodKYo5iRmFaqEaP1o8AAu9hCHqLvNhSWEg12QF1IjPnl1SgsrwQMSMKUB4POJ18"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
+    <!-- Fancybox v5: ініціалізація галереї інтер'єрів (бібліотека завантажується після load) -->
     <script>
-      document.addEventListener("DOMContentLoaded", () => {
+      loadAfterPageLoad([{ src: "https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css", integrity: "sha384-qlUhevqmCF5AxtnfkF0zXJClBzA6GJuX/UrLejCfE61bBGt+zo/My0AJ+ojVmUSb" }, { src: "https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js", integrity: "sha384-BodKYo5iRmFaqEaP1o8AAu9hCHqLvNhSWEg12QF1IjPnl1SgsrwQMSMKUB4POJ18" }], () => {
         if (typeof Fancybox === "undefined") return;
 
         Fancybox.bind('[data-fancybox="travel-gallery"]', {

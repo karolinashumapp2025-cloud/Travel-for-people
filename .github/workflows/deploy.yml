@@ -1,0 +1,120 @@
+# Автоматичний деплой Travel for people на Vercel.
+# Кожен push у main: перевірка коду → збірка → продакшн-деплой.
+#
+# Деплой — через офіційний Vercel CLI (так рекомендує документація Vercel:
+# https://vercel.com/guides/how-can-i-use-github-actions-with-vercel).
+#
+# Потрібні секрети репозиторію (Settings → Secrets and variables → Actions):
+#   VERCEL_TOKEN       — токен з https://vercel.com/account/tokens
+#   VERCEL_ORG_ID      — "orgId" з .vercel/project.json (після `npx vercel link`)
+#   VERCEL_PROJECT_ID  — "projectId" з того ж файлу
+
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # ручний запуск із вкладки Actions
+
+# Лише читання коду — більше прав workflow не потрібно
+permissions:
+  contents: read
+
+# Новий push скасовує ще не завершений деплой попереднього коміту
+concurrency:
+  group: vercel-production
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+  # Основний домен сайту: його перевіряємо після деплою
+  # (унікальні URL деплоїв Vercel за замовчуванням закриті авторизацією)
+  SITE_URL: https://travel-for-people.vercel.app
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  check:
+    name: Перевірка коду
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v4
+
+      - name: Встановити Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Встановити залежності
+        run: npm ci
+
+      - name: Тести калькулятора
+        run: npm test
+
+      # css/tailwind.css зберігається в репозиторії. Якщо в HTML/JS з'явилися
+      # нові класи, а CSS не перезібрали — стилі на сайті зламаються.
+      - name: Перевірити, що зібраний Tailwind CSS актуальний
+        run: |
+          npm run build:css
+          if ! git diff --quiet -- css/tailwind.css feedback-form/assets/css/tailwind.css; then
+            echo "::error::Tailwind CSS застарів. Виконайте 'npm run build:css' і закомітьте зміни."
+            git diff --stat -- css/tailwind.css feedback-form/assets/css/tailwind.css
+            exit 1
+          fi
+
+      - name: Перевірити конфігурацію Vercel
+        run: node -e "JSON.parse(require('fs').readFileSync('vercel.json', 'utf8'))"
+
+      - name: Пробна збірка сайту
+        run: |
+          node scripts/build.mjs
+          test -f dist/index.html
+          test -f dist/feedback-form/index.html
+          test -f dist/robots.txt
+          test -f dist/sitemap.xml
+
+  deploy:
+    name: Деплой у продакшн
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: ${{ env.SITE_URL }}
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v4
+
+      - name: Встановити Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Встановити Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Отримати налаштування проєкту з Vercel
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      # Збирає за vercel.json: buildCommand → node scripts/build.mjs, outputDirectory → dist
+      - name: Зібрати сайт
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Задеплоїти на Vercel
+        id: deploy
+        run: |
+          url=$(vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }})
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Сайт опубліковано: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Перевірити, що сайт відповідає
+        run: |
+          for path in / /feedback-form/ /robots.txt /sitemap.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 "$SITE_URL$path")
+            echo "$path → HTTP $code"
+            test "$code" = "200"
+          done
