@@ -51,17 +51,24 @@ jobs:
       - name: Встановити залежності
         run: npm ci
 
-      - name: Тести калькулятора
+      - name: Тести калькулятора і валідації
         run: npm test
+
+      # Шапка й підвал зберігаються в partials/ і копіюються в кожну сторінку
+      - name: Перевірити, що шапка й підвал однакові на всіх сторінках
+        run: node scripts/layout.mjs --check
+
+      - name: Перевірити data.json
+        run: node -e "const d=JSON.parse(require('fs').readFileSync('data/data.json','utf8')); if(!d.destinations?.length) throw new Error('немає напрямків')"
 
       # css/tailwind.css зберігається в репозиторії. Якщо в HTML/JS з'явилися
       # нові класи, а CSS не перезібрали — стилі на сайті зламаються.
       - name: Перевірити, що зібраний Tailwind CSS актуальний
         run: |
           npm run build:css
-          if ! git diff --quiet -- css/tailwind.css feedback-form/assets/css/tailwind.css; then
+          if ! git diff --quiet -- css/tailwind.css; then
             echo "::error::Tailwind CSS застарів. Виконайте 'npm run build:css' і закомітьте зміни."
-            git diff --stat -- css/tailwind.css feedback-form/assets/css/tailwind.css
+            git diff --stat -- css/tailwind.css
             exit 1
           fi
 
@@ -71,8 +78,10 @@ jobs:
       - name: Пробна збірка сайту
         run: |
           node scripts/build.mjs
-          test -f dist/index.html
-          test -f dist/feedback-form/index.html
+          for page in index tours calculator about contacts privacy 404; do
+            test -f "dist/$page.html"
+          done
+          test -f dist/data/data.json
           test -f dist/robots.txt
           test -f dist/sitemap.xml
 
@@ -113,7 +122,7 @@ jobs:
 
       - name: Перевірити, що сайт відповідає
         run: |
-          for path in / /feedback-form/ /robots.txt /sitemap.xml; do
+          for path in / /tours /calculator /about /contacts /privacy /data/data.json /robots.txt /sitemap.xml; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 "$SITE_URL$path")
             echo "$path → HTTP $code"
             test "$code" = "200"

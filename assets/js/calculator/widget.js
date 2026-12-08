@@ -5,7 +5,9 @@
    Використання:
      const calc = TravelCalc.createCalculator(document.getElementById("calculator"));
      calc.prefill({ destination: "Прага", budget: 15000, currency: "UAH" }, { reveal: true });
-   На сторінці віджет створюється автоматично (див. кінець файлу) → TravelCalc.calculator.
+   На сторінці віджет створюється автоматично після завантаження data.json
+   (див. кінець файлу): await TravelCalc.calculatorReady → API калькулятора.
+   Параметри можна передати в адресі: calculator.html?destination=Прага&people=2
 
    Домовленість HTML ↔ JS (усі елементи шукаються ВСЕРЕДИНІ root):
      • id з ELEMENT_IDS нижче (обов'язкові — без них віджет не запуститься);
@@ -63,8 +65,6 @@
     rateDate: "calc-rate-date",
   };
 
-  const NBU_URL = "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json";
-  const NBU_TIMEOUT_MS = 5000;
   const ANNOUNCE_DELAY_MS = 700;
   const PEOPLE_FORMS = ["особа", "особи", "осіб"];
   const NIGHT_FORMS = ["ніч", "ночі", "ночей"];
@@ -92,6 +92,16 @@
     for (const [key, id] of Object.entries(OPTIONAL_IDS)) el[key] = find(id);
     const form = el.form;
 
+    // Підказки для поля «Куди» — усі міста з data.json
+    const datalist = document.getElementById(el.destination.getAttribute("list") || "");
+    if (datalist && !datalist.options.length) {
+      for (const dest of Object.values(data.DESTINATIONS)) {
+        const option = document.createElement("option");
+        option.value = dest.name;
+        datalist.append(option);
+      }
+    }
+
     /* ---------- 2. Межі значень (з HTML, але перевірені) ---------- */
 
     const LIMITS = {
@@ -109,10 +119,11 @@
     /* ---------- 3. Стан ---------- */
 
     const state = {
-      rates: { ...data.FALLBACK_RATES },
+      rates: { ...ns.getRates().rates },
       rateSource: "idle", // idle | loading | nbu | fallback
       rateDate: null,
       ratesRequested: false,
+      snapshot: null, // останній коректний розрахунок — для бронювання й посилання
       lastValid: { people: LIMITS.people.fallback, nights: LIMITS.nights.fallback },
       notices: { people: null, nights: null, budget: null },
       // Транспорт, який обрав САМЕ користувач. Якщо він тимчасово недоступний
@@ -130,33 +141,9 @@
 
     /* ---------- 4. Форматування і тексти ---------- */
 
-    const pluralRules = new Intl.PluralRules("uk-UA");
-    function plural(n, [one, few, many]) {
-      const category = pluralRules.select(n);
-      return `${n} ${category === "one" ? one : category === "few" ? few : many}`;
-    }
-
-    const formatters = new Map();
-    function formatMoney(amount, currency) {
-      if (!Number.isFinite(amount)) return "—";
-      try {
-        if (!formatters.has(currency)) {
-          formatters.set(
-            currency,
-            new Intl.NumberFormat("uk-UA", {
-              style: "currency",
-              currency,
-              currencyDisplay: "narrowSymbol",
-              maximumFractionDigits: 0,
-            }),
-          );
-        }
-        return formatters.get(currency).format(Math.round(amount));
-      } catch {
-        // Невідомий код валюти — показуємо число з кодом, а не помилку
-        return `${Math.round(amount).toLocaleString("uk-UA")} ${currency}`;
-      }
-    }
+    // Спільні з іншими сторінками функції — у shared.js
+    const plural = ns.plural;
+    const formatMoney = ns.formatMoney;
 
     // Зрозумілі користувачу тексти помилок: код помилки з core → текст
     const FIELD_MESSAGES = {
@@ -326,7 +313,7 @@
       setMessage(el.budgetHint, budgetError || state.notices.budget, budgetError ? "error" : "info");
       markInvalid(el.budget, Boolean(budgetError));
 
-      setMessage(el.transportHint, mode !== "stay" ? d.transportNotice : null, "info");
+      setMessage(el.transportHint, mode !== "stay" ? d.transportNotice || routeNote(d) : null, "info");
 
       // --- Короткі параметри в підсумку ---
       setText(
@@ -372,17 +359,61 @@
       setText(el.minDetail, minimum ? `Найдешевший варіант: ${minimum.label}.` : "");
 
       renderBudget(d, money.total, minimum);
+      state.snapshot = buildSnapshot(d, params, money);
+      rootEl.dispatchEvent(new CustomEvent("travelcalc:change", { bubbles: true, detail: state.snapshot }));
       announce(`Разом ${formatMoney(money.total, currency)}. ${el.budgetStatus.textContent}`);
+    }
+
+    // Знімок розрахунку: що саме людина обрала і скільки це коштує.
+    // Його бачить форма бронювання, з нього будується посилання «Поділитися».
+    function buildSnapshot(d, params, money) {
+      const includeTickets = d.mode !== "stay";
+      const includeStay = d.mode !== "tickets";
+      const extras = d.extras.filter((key) => {
+        if (key === "baggage" && d.transport === "car") return false; // в авто багаж не рахуємо
+        const section = data.EXTRAS[key].section;
+        return d.mode === "full" || section === d.mode;
+      });
+      return {
+        destination: d.destination.label,
+        mode: d.mode,
+        people: params.people,
+        nights: includeStay ? params.nights : null,
+        transport: includeTickets ? d.transport : null,
+        transportName: includeTickets ? data.TRANSPORT_NAMES[d.transport] : null,
+        roundtrip: includeTickets ? d.roundtrip : null,
+        stay: includeStay ? d.stay : null,
+        stayName: includeStay ? data.STAY_NAMES[d.stay] : null,
+        extras,
+        extrasNames: extras.map((key) => data.EXTRAS[key].name),
+        currency: d.currency,
+        budget: d.budget.value,
+        tickets: money.tickets,
+        stayCost: money.stay,
+        extrasCost: money.extras,
+        total: money.total,
+        totalText: formatMoney(money.total, d.currency),
+      };
     }
 
     // Переводить суми з EUR у валюту й округлює рядки так, щоб їх сума
     // точно дорівнювала «Разом». null — якщо конвертація неможлива.
-    function toCurrency(result, currency) {
-      if (!result) return null;
-      const convert = (n) => (n === null ? null : core.convertFromEur(n, currency, state.rates));
-      const parts = { tickets: convert(result.tickets), stay: convert(result.stay), extras: convert(result.extras) };
-      if (Object.values(parts).some((n) => n !== null && !Number.isFinite(n))) return null;
-      return core.roundBreakdown(parts);
+    const toCurrency = (result, currency) => ns.toCurrency(result, currency, state.rates);
+
+    // Пояснення маршруту під вибором транспорту: як насправді їхати з України
+    function routeNote({ transport, destination, currency }) {
+      if (destination.status !== "known" && destination.status !== "unknown") return null;
+      const city = destination.status === "known" ? destination.label.split(",")[0] : null;
+      const ground = data.GROUND_TO_HUB;
+      const groundMoney = formatMoney(core.convertFromEur(ground.price, currency, state.rates), currency);
+      if (transport === "plane") {
+        const from = destination.hub ? `з аеропорту в місті ${destination.hub}` : "з Кракова, Варшави чи Жешува";
+        const to = city ? ` до міста ${city}` : "";
+        return `З України зараз не літають: ціна вже включає ${ground.text} (≈ ${groundMoney} за людину) і переліт ${from}${to}.`;
+      }
+      if (transport === "ferry") return "Автобус з України до узбережжя Франції і пором через Ла-Манш — ціна за людину.";
+      if (transport === "car") return "Пальне й платні дороги — за одну машину (до 4 осіб) в один бік.";
+      return "Ціни квитків — орієнтовно з Києва чи Львова, за людину.";
     }
 
     function renderEmpty(message, d) {
@@ -397,6 +428,8 @@
       setText(el.budgetLine, d.budget.value === null ? "не вказано" : formatMoney(d.budget.value, d.currency));
       setBudgetBar(0, null);
       setStatus(message, null);
+      state.snapshot = null;
+      rootEl.dispatchEvent(new CustomEvent("travelcalc:change", { bubbles: true, detail: null }));
       announce(message);
     }
 
@@ -671,31 +704,18 @@
       }
     }
 
+    // Курс спільний для всієї сторінки (shared.js): один запит до НБУ
     async function loadRates(force = false) {
       if (state.ratesRequested && !force) return;
       state.ratesRequested = true;
       state.rateSource = "loading";
       renderRateNote();
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), NBU_TIMEOUT_MS);
-      try {
-        const response = await fetch(NBU_URL, { signal: controller.signal, cache: "no-cache" });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const { rates, date } = core.parseNbuRates(await response.json(), data.FALLBACK_RATES);
-        state.rates = rates;
-        state.rateSource = "nbu";
-        state.rateDate = date;
-      } catch (error) {
-        state.rates = { ...data.FALLBACK_RATES };
-        state.rateSource = "fallback";
-        console.warn("Калькулятор: курс НБУ недоступний або неправдоподібний, використано запасний.", error);
-      } finally {
-        clearTimeout(timer);
-        renderRateNote();
-        safeRender();
-        // Повідомляємо інші блоки сторінки (Швидкий старт), що курс оновився
-        rootEl.dispatchEvent(new CustomEvent("travelcalc:rates", { bubbles: true }));
-      }
+      const result = await ns.loadRates(force);
+      state.rates = { ...result.rates };
+      state.rateSource = result.source;
+      state.rateDate = result.date;
+      renderRateNote();
+      safeRender();
     }
 
     // Курс потрібен лише тим, хто дійшов до калькулятора: завантажуємо,
@@ -818,6 +838,23 @@
       // Заповнити поля ззовні (Швидкий старт, картки напрямків, посилання)
       prefill(values = {}, { reveal: shouldReveal = false, focus = "result" } = {}) {
         if (values.mode && core.MODES.includes(values.mode)) setChoice("mode", values.mode);
+        for (const name of ["people", "nights"]) {
+          if (values[name] === undefined || values[name] === null || values[name] === "") continue;
+          const parsed = core.parseInteger(values[name], LIMITS[name]);
+          if (parsed.value !== null) {
+            el[name].value = String(parsed.value);
+            state.lastValid[name] = parsed.value;
+          }
+        }
+        if (values.transport && core.TRANSPORTS.includes(values.transport)) {
+          setChoice("transport", values.transport);
+          state.preferredTransport = values.transport;
+        }
+        if (values.stay && core.STAYS.includes(values.stay)) setChoice("stay", values.stay);
+        if (typeof values.roundtrip === "boolean") el.roundtrip.checked = values.roundtrip;
+        if (Array.isArray(values.extras)) {
+          for (const box of form.querySelectorAll('input[name="extras"]')) box.checked = values.extras.includes(box.value);
+        }
         if (typeof values.destination === "string") {
           el.destination.value = values.destination.slice(0, destinationMaxLength);
           normalizeDestination();
@@ -836,25 +873,28 @@
         }
       },
 
-      // Мінімальна вартість поїздки до напрямку (1 особа, 3 ночі, туди й назад)
-      // — для підказок поза калькулятором. Нічого не змінює у формі.
-      previewMinimum(destinationRaw, currency = core.DEFAULTS.currency) {
-        const dest = core.resolveDestination(destinationRaw, data, destinationMaxLength);
-        if (dest.status !== "known" && dest.status !== "unknown") return { status: dest.status };
-        const safeCurrency = core.CURRENCIES.includes(currency) ? currency : core.DEFAULTS.currency;
-        const params = { mode: "full", prices: dest.prices, people: 1, nights: 3, roundtrip: true, extras: [] };
-        const cheapest = core.calculateMinimum(params, data);
-        const money = cheapest && toCurrency(core.calculateTrip({ ...params, transport: cheapest.transport, stay: cheapest.stay }, data), safeCurrency);
-        return {
-          status: dest.status,
-          label: dest.label,
-          text: money ? formatMoney(money.total, safeCurrency) : null,
-          combo: cheapest ? cheapest.label : null,
-        };
-      },
+      // Мінімальна вартість поїздки до напрямку — для підказок поза калькулятором
+      previewMinimum: (destinationRaw, currency) => ns.previewMinimum(destinationRaw, currency),
 
       budgetLimits(currency) {
         return core.budgetLimitsFor(core.CURRENCIES.includes(currency) ? currency : core.DEFAULTS.currency, state.rates);
+      },
+      // Останній коректний розрахунок або null
+      getSnapshot: () => state.snapshot,
+
+      // Параметри розрахунку для посилання: calculator.html?destination=…&people=…
+      toQueryString() {
+        const snap = state.snapshot;
+        if (!snap) return "";
+        const params = new URLSearchParams({ destination: snap.destination, mode: snap.mode, people: String(snap.people) });
+        if (snap.nights !== null) params.set("nights", String(snap.nights));
+        if (snap.transport) params.set("transport", snap.transport);
+        if (snap.roundtrip === false) params.set("roundtrip", "0");
+        if (snap.stay) params.set("stay", snap.stay);
+        if (snap.extras.length) params.set("extras", snap.extras.join(","));
+        if (snap.budget !== null) params.set("budget", String(snap.budget));
+        params.set("currency", snap.currency);
+        return params.toString();
       },
       formatMoney,
       loadRates: () => loadRates(),
@@ -884,11 +924,53 @@
     html.style.scrollBehavior = previous;
   }
 
+  // Значення з адреси сторінки (?destination=Прага&people=2&…) → для prefill
+  function readUrlParams(search = location.search) {
+    const params = new URLSearchParams(search);
+    const values = {};
+    for (const key of ["destination", "mode", "people", "nights", "transport", "stay", "currency"]) {
+      const value = params.get(key);
+      if (value) values[key] = value.slice(0, 80);
+    }
+    if (params.has("budget")) {
+      const budget = Number(params.get("budget"));
+      if (Number.isFinite(budget) && budget > 0) values.budget = budget;
+    }
+    if (params.has("roundtrip")) values.roundtrip = params.get("roundtrip") !== "0";
+    if (params.has("extras")) values.extras = params.get("extras").split(",").filter(Boolean);
+    return values;
+  }
+
   ns.scrollToElement = scrollToElement;
   ns.createCalculator = createCalculator;
-  // Автозапуск для сторінки: один калькулятор у секції #calculator
+  ns.readUrlParams = readUrlParams;
+
+  // Автозапуск: один калькулятор у секції #calculator.
+  // Спершу чекаємо на data.json (там напрямки й ціни), потім запускаємо віджет.
   if (typeof document !== "undefined") {
     const section = document.getElementById("calculator");
-    ns.calculator = section ? createCalculator(section) : null;
+    const errorBox = document.getElementById("calc-load-error");
+    const start = () =>
+      ns
+        .loadSiteData()
+        .then(() => {
+          section.removeAttribute("aria-busy");
+          if (errorBox) errorBox.classList.add("hidden");
+          const calc = ns.calculator || createCalculator(section);
+          ns.calculator = calc;
+          const fromUrl = readUrlParams();
+          if (calc && Object.keys(fromUrl).length) calc.prefill(fromUrl, { reveal: Boolean(fromUrl.destination) });
+          return calc;
+        })
+        .catch((error) => {
+          console.error("Калькулятор: не вдалося завантажити data/data.json.", error);
+          section.removeAttribute("aria-busy");
+          if (errorBox) errorBox.classList.remove("hidden");
+          return null;
+        });
+    ns.calculatorReady = section ? start() : Promise.resolve(null);
+    // Кнопка «Спробувати ще раз» у повідомленні про помилку
+    const retry = document.getElementById("calc-load-retry");
+    if (retry && section) retry.addEventListener("click", () => (ns.calculatorReady = start()));
   }
 })(typeof window !== "undefined" ? window : globalThis);

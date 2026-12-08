@@ -1,0 +1,353 @@
+{
+  "updated": "2026-12",
+  "currency": "EUR",
+  "groundToHub": {
+    "price": 35,
+    "text": "потяг або автобус з України до аеропорту в Польщі"
+  },
+  "regions": {
+    "ukraine": "Україна",
+    "central": "Центральна Європа",
+    "south": "Південна Європа",
+    "west": "Західна Європа",
+    "turkey": "Туреччина"
+  },
+  "tags": {
+    "history": "Історія та архітектура",
+    "sea": "Море",
+    "budget": "Бюджетно",
+    "food": "Гастрономія",
+    "weekend": "На вихідні",
+    "nearby": "Близько до України"
+  },
+  "destinations": [
+    {
+      "id": "praha",
+      "city": "Прага",
+      "country": "Чехія",
+      "region": "central",
+      "aliases": ["прага", "praha", "prague", "чехія", "czechia", "czech republic"],
+      "description": "Середньовічні вулички Старого міста, Карлів міст, Празький град і чеська кухня.",
+      "tags": ["history", "food", "weekend"],
+      "days": 4,
+      "popular": true,
+      "image": "assets/images/destinations/praha.webp",
+      "imageAlt": "Старе місто Праги з червоними дахами",
+      "hub": "Краків",
+      "prices": {
+        "transport": { "flight": 60, "train": 60, "bus": 45, "car": 110, "ferry": null },
+        "stay": { "hostel": 20, "hotel3": 75, "hotel5": 220, "apartment": 90 }
+      }
+    },
+    {
+      "id": "rome",
+      "city": "Рим",
+      "country": "Італія",
+      "region": "south",
+      "aliases": ["рим", "rome", "roma", "італія", "italy"],
+      "description": "Колізей, Ватикан, фонтан Треві та справжня римська паста.",
+      "tags": ["history", "food"],
+      "days": 5,
+      "popular": true,
+      "image": "assets/images/destinations/rome.webp",
+      "imageAlt": "Колізей у Римі",
+      "hub": "Краків",
+      "prices": {
+        "transport": { "flight": 75, "train": 140, "bus": 100, "car": 230, "ferry": null },
+        "stay": { "hostel": 30, "hotel3": 100, "hotel5": 320, "apartment": 130 }
+      }
+    },
+    {
+      "id": "barcelona",
+      "city": "Барселона",
+      "country": "Іспанія",
+      "region": "south",
+      "aliases": ["барселона", "barcelona", "іспанія", "spain"],
+      "description": "Архітектура Гауді, Саграда Фамілія, середземноморські пляжі та тапас.",
+      "tags": ["sea", "history", "food"],
+      "days": 5,
+      "popular": true,
+      "image": "assets/images/destinations/barcelona.webp",
+      "imageAlt": "Вид на Барселону та собор Саграда Фамілія",
+      "hub": "Краків",
+      "prices": {
+        "transport": { "flight": 85, "train": 150, "bus": 110, "car": 260, "ferry": null },
+        "stay": { "hostel": 30, "hotel3": 110, "hotel5": 300, "apartment": 140 }
+      }
+    },
+    {
+      "id": "krakow",
+      "city": "Краків",
+      "country": "Польща",
+      "region": "central",
+      "aliases": ["краків", "krakow", "kraków", "cracow"],
+      "description": "Ринкова площа, Вавельський замок, єврейський квартал Казімєж і затишні кав'ярні.",
+      "tags": ["history", "budget", "weekend", "nearby"],
+      "days": 3,
+      "popular": true,
+      "image": "assets/images/destinations/krakow.webp",
+      "imageAlt": "Історичний центр Кракова",
+      "hub": null,
+      "prices": {
+        "transport": { "flight": null, "train": 35, "bus": 30, "car": 70, "ferry": null },
+        "stay": { "hostel": 15, "hotel3": 60, "hotel5": 180, "apartment": 70 }
+      }
+    },
+    {
+      "id": "warsaw",
+      "city": "Варшава",
+      "country": "Польща",
+      "region": "central",
+      "aliases": ["варшава", "warsaw", "warszawa", "польща", "poland"],
+      "description": "Відбудоване Старе місто, Королівський замок, парк Лазенки та сучасні музеї.",
+      "tags": ["history", "budget", "weekend", "nearby"],
+      "days": 3,
+      "popular": false,
+      "image": "assets/images/destinations/warsaw.webp",
+      "imageAlt": "Кольорові кам'яниці на Ринковій площі Старого міста у Варшаві",
+      "imageCredit": {"author": "Igor123121", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "source": "https://commons.wikimedia.org/wiki/File:Old_Town_Market_Square.,_2026,_Warsaw,_Poland.jpg"},
+      "hub": null,
+      "prices": {
+        "transport": { "flight": null, "train": 30, "bus": 25, "car": 60, "ferry": null },
+        "stay": { "hostel": 15, "hotel3": 55, "hotel5": 160, "apartment": 65 }
+      }
+    },
+    {
+      "id": "budapest",
+      "city": "Будапешт",
+      "country": "Угорщина",
+      "region": "central",
+      "aliases": ["будапешт", "budapest", "угорщина", "hungary"],
+      "description": "Парламент на березі Дунаю, термальні купальні Сечені та Рибальський бастіон.",
+      "tags": ["history", "budget", "food", "nearby"],
+      "days": 4,
+      "popular": false,
+      "image": "assets/images/destinations/budapest.webp",
+      "imageAlt": "Будівля Парламенту в Будапешті з вечірньою підсвіткою над Дунаєм",
+      "imageCredit": {"author": "Pierre Blaché", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_2023-9.jpg"},
+      "hub": "Краків",
+      "prices": {
+        "transport": { "flight": 55, "train": 50, "bus": 40, "car": 90, "ferry": null },
+        "stay": { "hostel": 18, "hotel3": 60, "hotel5": 190, "apartment": 70 }
+      }
+    },
+    {
+      "id": "vienna",
+      "city": "Відень",
+      "country": "Австрія",
+      "region": "central",
+      "aliases": ["відень", "vienna", "wien", "австрія", "austria"],
+      "description": "Палац Шенбрунн, Віденська опера, кав'ярні з тортом «Захер» і музеї світового рівня.",
+      "tags": ["history", "food"],
+      "days": 4,
+      "popular": false,
+      "image": "assets/images/destinations/vienna.webp",
+      "imageAlt": "Палац Шенбрунн у Відні з садом і видом на місто",
+      "imageCredit": {"author": "Thomas Wolf, www.foto-tw.de", "license": "CC BY-SA 3.0 de", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Schloss_Sch%C3%B6nbrunn_Wien_2014_(Zuschnitt_2).jpg"},
+      "hub": "Варшава",
+      "prices": {
+        "transport": { "flight": 65, "train": 70, "bus": 55, "car": 120, "ferry": null },
+        "stay": { "hostel": 25, "hotel3": 90, "hotel5": 260, "apartment": 105 }
+      }
+    },
+    {
+      "id": "berlin",
+      "city": "Берлін",
+      "country": "Німеччина",
+      "region": "west",
+      "aliases": ["берлін", "berlin", "німеччина", "germany"],
+      "description": "Бранденбурзькі ворота, Острів музеїв, East Side Gallery та вулична їжа.",
+      "tags": ["history", "food"],
+      "days": 4,
+      "popular": false,
+      "image": "assets/images/destinations/berlin.webp",
+      "imageAlt": "Бранденбурзькі ворота в Берліні вранці",
+      "imageCredit": {"author": "Thomas Wolf, www.foto-tw.de", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_morgens.jpg"},
+      "hub": "Варшава",
+      "prices": {
+        "transport": { "flight": 55, "train": 90, "bus": 60, "car": 150, "ferry": null },
+        "stay": { "hostel": 25, "hotel3": 85, "hotel5": 250, "apartment": 100 }
+      }
+    },
+    {
+      "id": "paris",
+      "city": "Париж",
+      "country": "Франція",
+      "region": "west",
+      "aliases": ["париж", "paris", "франція", "france"],
+      "description": "Ейфелева вежа, Лувр, Монмартр і прогулянки набережними Сени.",
+      "tags": ["history", "food"],
+      "days": 5,
+      "popular": false,
+      "image": "assets/images/destinations/paris.webp",
+      "imageAlt": "Ейфелева вежа й набережна Сени ввечері",
+      "imageCredit": {"author": "Getfunky Paris", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg"},
+      "hub": "Варшава",
+      "prices": {
+        "transport": { "flight": 80, "train": 160, "bus": 110, "car": 240, "ferry": null },
+        "stay": { "hostel": 40, "hotel3": 130, "hotel5": 400, "apartment": 160 }
+      }
+    },
+    {
+      "id": "london",
+      "city": "Лондон",
+      "country": "Велика Британія",
+      "region": "west",
+      "aliases": ["лондон", "london", "велика британія", "британія", "англія", "uk", "united kingdom", "england"],
+      "description": "Біг-Бен, Тауер, Британський музей і безкоштовні галереї. Потрібна британська віза.",
+      "tags": ["history"],
+      "days": 5,
+      "popular": false,
+      "image": "assets/images/destinations/london.webp",
+      "imageAlt": "Тауерський міст через Темзу в Лондоні",
+      "imageCredit": {"author": "The Cosmonaut", "license": "CC BY-SA 2.5 ca", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_golden_hour.jpg"},
+      "hub": "Варшава",
+      "prices": {
+        "transport": { "flight": 75, "train": 200, "bus": 130, "car": 300, "ferry": 60 },
+        "stay": { "hostel": 40, "hotel3": 140, "hotel5": 420, "apartment": 180 }
+      }
+    },
+    {
+      "id": "lisbon",
+      "city": "Лісабон",
+      "country": "Португалія",
+      "region": "south",
+      "aliases": ["лісабон", "lisbon", "lisboa", "португалія", "portugal"],
+      "description": "Жовті трамваї, пагорби з оглядовими майданчиками, океан і паштел-де-ната.",
+      "tags": ["sea", "food"],
+      "days": 6,
+      "popular": false,
+      "image": "assets/images/destinations/lisbon.webp",
+      "imageAlt": "Жовтий трамвай № 28 на вузькій вулиці Лісабона",
+      "imageCredit": {"author": "Shadowgate from Novara, ITALY", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Tram_28_(34791358090).jpg"},
+      "hub": "Краків",
+      "prices": {
+        "transport": { "flight": 120, "train": 220, "bus": 160, "car": 330, "ferry": null },
+        "stay": { "hostel": 28, "hotel3": 95, "hotel5": 280, "apartment": 110 }
+      }
+    },
+    {
+      "id": "istanbul",
+      "city": "Стамбул",
+      "country": "Туреччина",
+      "region": "turkey",
+      "aliases": ["стамбул", "istanbul", "туреччина", "turkey", "türkiye"],
+      "description": "Собор Святої Софії, Блакитна мечеть, Гранд-базар і прогулянки Босфором.",
+      "tags": ["history", "sea", "food"],
+      "days": 5,
+      "popular": false,
+      "image": "assets/images/destinations/istanbul.webp",
+      "imageAlt": "Собор Святої Софії в Стамбулі",
+      "imageCredit": {"author": "Arild Vågen", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg"},
+      "hub": "Варшава",
+      "prices": {
+        "transport": { "flight": 90, "train": null, "bus": 90, "car": 200, "ferry": null },
+        "stay": { "hostel": 15, "hotel3": 60, "hotel5": 200, "apartment": 70 }
+      }
+    },
+    {
+      "id": "lviv",
+      "city": "Львів",
+      "country": "Україна",
+      "region": "ukraine",
+      "aliases": ["львів", "lviv"],
+      "description": "Площа Ринок, львівська кава, Високий Замок і атмосферні вечори в старому місті.",
+      "tags": ["history", "budget", "food", "weekend"],
+      "days": 3,
+      "popular": false,
+      "image": "assets/images/destinations/lviv.webp",
+      "imageAlt": "Площа Ринок у Львові з кам'яницями й фонтаном",
+      "imageCredit": {"author": "Petar Milošević", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B2%D0%BE%D0%B2_%D0%93%D0%B0%D0%BB%D0%B8%D1%86%D0%B8%D1%98%D0%B0.jpg"},
+      "hub": null,
+      "prices": {
+        "transport": { "flight": null, "train": 15, "bus": 15, "car": 40, "ferry": null },
+        "stay": { "hostel": 12, "hotel3": 45, "hotel5": 120, "apartment": 50 }
+      }
+    },
+    {
+      "id": "odesa",
+      "city": "Одеса",
+      "country": "Україна",
+      "region": "ukraine",
+      "aliases": ["одеса", "odesa", "odessa"],
+      "description": "Потьомкінські сходи, Оперний театр, Дерибасівська та одеський гумор.",
+      "tags": ["sea", "budget", "food"],
+      "days": 3,
+      "popular": false,
+      "image": "assets/images/destinations/odesa.webp",
+      "imageAlt": "Одеський театр опери та балету",
+      "imageCredit": {"author": "George Chernilevsky", "license": "Public domain", "licenseUrl": null, "source": "https://commons.wikimedia.org/wiki/File:Odessa_Opera_Theatre_2016_G1.jpg"},
+      "hub": null,
+      "prices": {
+        "transport": { "flight": null, "train": 20, "bus": 18, "car": 50, "ferry": null },
+        "stay": { "hostel": 12, "hotel3": 45, "hotel5": 130, "apartment": 50 }
+      }
+    }
+  ],
+  "defaultPrices": {
+    "transport": { "flight": 80, "train": 80, "bus": 60, "car": 150, "ferry": null },
+    "stay": { "hostel": 25, "hotel3": 85, "hotel5": 250, "apartment": 100 }
+  },
+  "testimonials": [
+    {
+      "name": "Ірина Коваль",
+      "trip": "Прага, 4 ночі",
+      "avatar": "assets/images/avatars/iryna.webp",
+      "rating": 5,
+      "text": "Порахувала в калькуляторі поїздку до Праги потягом і з хостелом — вийшло дешевше, ніж я думала. Залишила заявку, менеджер передзвонив того ж дня й допоміг підібрати зручні дати."
+    },
+    {
+      "name": "Максим Литвин",
+      "trip": "Барселона, 5 ночей",
+      "avatar": "assets/images/avatars/maksym.webp",
+      "rating": 5,
+      "text": "Нарешті сервіс, який чесно рахує дорогу з України: автобус до Кракова і переліт звідти. Підсумок у калькуляторі майже збігся з тим, скільки я реально витратив."
+    },
+    {
+      "name": "Олена Бойко",
+      "trip": "Рим, 5 ночей",
+      "avatar": "assets/images/avatars/olena.webp",
+      "rating": 5,
+      "text": "Ми їхали вдвох і хотіли вкластися в бюджет. Калькулятор одразу показав, що з готелем 3★ не вистачає, і запропонував апартаменти — так і зробили."
+    },
+    {
+      "name": "Андрій Шевчук",
+      "trip": "Краків, 3 ночі",
+      "avatar": null,
+      "rating": 5,
+      "text": "Поїхали з друзями на вихідні. Зручно, що можна порахувати машину на чотирьох — вартість пального ділиться, і поїздка виходить зовсім недорогою."
+    },
+    {
+      "name": "Наталія Мельник",
+      "trip": "Будапешт, 4 ночі",
+      "avatar": null,
+      "rating": 4,
+      "text": "Розрахунок зрозумілий: окремо квитки, житло і страховка. Хотілося б більше міст у довіднику, але для Будапешта все спрацювало чудово."
+    },
+    {
+      "name": "Сергій Ткаченко",
+      "trip": "Львів, 2 ночі",
+      "avatar": null,
+      "rating": 5,
+      "text": "Шукали короткий відпочинок в Україні. За хвилину побачили, скільки коштуватиме потяг і готель, а менеджер підказав, де краще зупинитися в центрі."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Чи можна полетіти літаком з України?",
+      "a": "Наразі цивільні аеропорти України не працюють. Тому варіант «Переліт через Польщу» в калькуляторі вже включає дорогу потягом або автобусом до аеропорту в Польщі (Краків, Варшава або Жешув) і переліт звідти."
+    },
+    {
+      "q": "Наскільки точні ціни в калькуляторі?",
+      "a": "Ціни орієнтовні: це середня вартість квитків і житла за останні місяці. Точну суму менеджер назве після того, як перевірить наявність місць на ваші дати."
+    },
+    {
+      "q": "Що відбувається після заявки на бронювання?",
+      "a": "Менеджер зателефонує вам протягом двох робочих годин, уточнить дати й побажання, підбере квитки та житло і надішле підсумок. Оплата — лише після того, як ви все підтвердите."
+    },
+    {
+      "q": "Чи потрібна віза?",
+      "a": "Для поїздок до країн Шенгенської зони з біометричним паспортом віза не потрібна (до 90 днів). Для Великої Британії потрібна віза — менеджер підкаже, як її оформити."
+    }
+  ]
+}

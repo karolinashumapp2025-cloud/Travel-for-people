@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="uk" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Контакти — Travel for people</title>
+    <meta name="description" content="Телефон, email і адреса офісу у Львові. Напишіть нам — відповімо протягом робочого дня." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://travel-for-people.vercel.app/contacts" />
+
+    <!-- Open Graph і Twitter Card: картка сайту в соцмережах і месенджерах -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="Travel for people" />
+    <meta property="og:title" content="Контакти Travel for people" />
+    <meta property="og:description" content="Телефон, email і адреса офісу у Львові. Напишіть нам — відповімо протягом робочого дня." />
+    <meta property="og:url" content="https://travel-for-people.vercel.app/contacts" />
+    <meta property="og:image" content="https://travel-for-people.vercel.app/assets/images/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Travel for people — планування подорожей за бюджетом" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Контакти Travel for people" />
+    <meta name="twitter:description" content="Телефон, email і адреса офісу у Львові. Напишіть нам — відповімо протягом робочого дня." />
+    <meta name="twitter:image" content="https://travel-for-people.vercel.app/assets/images/og-image.jpg" />
+
+    <!-- Тема до першого відмальовування (без «блимання»): збережений вибір або тема системи.
+         Перемикач і збереження в localStorage — assets/js/theme.js -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("tfp-theme");
+          var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+
+    <!-- Шрифти й іконки — локально (Font Awesome — підмножина лише з потрібними іконками) -->
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="assets/vendor/fontawesome/fa-subset.css" />
+    <!-- Власні стилі (компоненти бібліотек, темна тема для них) -->
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Tailwind CSS 3.4, зібраний заздалегідь: npm run build:css (tailwind/site.config.js) -->
+    <link rel="stylesheet" href="css/tailwind.css" />
+  </head>
+  <body data-page="contacts" class="bg-cream font-sans text-base leading-normal text-ink antialiased">
+    <!-- @partial header -->
+    <!-- Посилання для клавіатурної навігації: дозволяє пропустити шапку -->
+    <a
+      href="#main"
+      class="sr-only rounded-full bg-brand px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100]"
+      >Перейти до основного вмісту</a
+    >
+
+    <header class="sticky top-0 z-50 bg-white shadow-header dark:bg-night-900 dark:shadow-none dark:ring-1 dark:ring-night-700">
+      <div
+        class="mx-auto flex min-h-[72px] max-w-container items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:min-h-[80px] lg:gap-6"
+      >
+        <a
+          href="index.html"
+          class="flex min-w-0 items-center gap-2 rounded-lg font-heading text-base font-bold text-brand-strong focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus dark:text-brand-light sm:gap-2.5 sm:text-lg"
+        >
+          <img
+            src="assets/images/logo.webp"
+            alt=""
+            width="34"
+            height="34"
+            class="h-8 w-8 shrink-0 object-contain dark:brightness-125 lg:h-[34px] lg:w-[34px]"
+          />
+          <span class="whitespace-nowrap">Travel for people</span>
+        </a>
+
+        <!-- Десктопна навігація: з md. Поточна сторінка — aria-current="page" (ставить scripts/layout.mjs) -->
+        <nav aria-label="Основна навігація" class="hidden md:block">
+          <ul class="flex items-center gap-4 lg:gap-7">
+            <li><a href="index.html" data-nav="index" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Головна</a></li>
+            <li><a href="tours.html" data-nav="tours" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Напрямки</a></li>
+            <li><a href="calculator.html" data-nav="calculator" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Калькулятор</a></li>
+            <li><a href="about.html" data-nav="about" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Про нас</a></li>
+            <li><a href="contacts.html" data-nav="contacts" aria-current="page" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex shrink-0 items-center gap-1 sm:gap-3">
+          <!-- Перемикач теми: іконка місяця у світлій темі, сонця — у темній (утиліти dark:) -->
+          <button
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="Увімкнути темну тему"
+            title="Змінити тему"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-strong transition-colors duration-200 hover:bg-cream focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus dark:text-brand-light dark:hover:bg-night-700"
+          >
+            <i class="fa-solid fa-moon text-lg dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden text-lg dark:inline" aria-hidden="true"></i>
+          </button>
+
+          <!-- CTA: з md — кругла кнопка-іконка, з xl — повний текст; на мобільних — у меню -->
+          <a
+            href="calculator.html"
+            class="hidden min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full bg-brand px-3 py-3 font-heading text-sm font-semibold text-white transition duration-200 hover:-translate-y-px hover:bg-brand-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus active:translate-y-0 md:inline-flex xl:px-6"
+          >
+            <span class="sr-only xl:not-sr-only">Розрахувати подорож</span>
+            <i class="fa-solid fa-calculator xl:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-right hidden xl:inline" aria-hidden="true"></i>
+          </a>
+
+          <!-- Гамбургер: лише на мобільних -->
+          <button
+            type="button"
+            id="menu-toggle"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            aria-label="Відкрити меню"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-strong transition-colors duration-200 hover:bg-cream focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus dark:text-brand-light dark:hover:bg-night-700 md:hidden"
+          >
+            <i class="fa-solid fa-bars text-xl" aria-hidden="true" data-menu-icon></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Мобільне меню -->
+      <nav
+        id="mobile-menu"
+        aria-label="Мобільна навігація"
+        class="hidden border-t border-cream-muted bg-white dark:border-night-700 dark:bg-night-900 md:hidden"
+      >
+        <div class="space-y-4 px-4 pb-6 pt-4 sm:px-6">
+          <ul class="flex flex-col">
+            <li><a href="index.html" data-nav="index" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Головна</a></li>
+            <li><a href="tours.html" data-nav="tours" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Напрямки</a></li>
+            <li><a href="calculator.html" data-nav="calculator" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Калькулятор</a></li>
+            <li><a href="about.html" data-nav="about" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Про нас</a></li>
+            <li><a href="contacts.html" data-nav="contacts" aria-current="page" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Контакти</a></li>
+          </ul>
+          <a
+            href="calculator.html"
+            class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 font-heading text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            Розрахувати подорож
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+    <!-- @end header -->
+
+    <main id="main">
+      <section aria-labelledby="contacts-title" class="pt-10 md:pt-14">
+        <div class="mx-auto max-w-container px-4 sm:px-6">
+          <nav aria-label="Хлібні крихти" class="text-sm text-ink-muted">
+            <ol class="flex flex-wrap items-center gap-2">
+              <li><a href="index.html" class="rounded hover:text-brand hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus dark:hover:text-brand-light">Головна</a></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">Контакти</li>
+            </ol>
+          </nav>
+          <h1 id="contacts-title" class="mt-4 font-heading text-3xl font-extrabold sm:text-4xl">Зв'яжіться з нами</h1>
+          <p class="mt-3 max-w-3xl text-base text-ink-muted md:text-lg">
+            Маєте запитання про поїздку, документи чи свою заявку? Напишіть — відповімо протягом
+            робочого дня. Щоб забронювати подорож, найшвидше скористатися
+            <a href="calculator.html" class="font-semibold text-brand underline underline-offset-2 hover:text-brand-hover dark:text-brand-light">калькулятором</a>.
+          </p>
+        </div>
+      </section>
+
+      <section aria-label="Форма зворотного зв'язку та контакти" class="py-10 md:py-14">
+        <div class="mx-auto grid max-w-container grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start">
+          <!-- ===================== ФОРМА ===================== -->
+          <div class="rounded-panel bg-white p-5 shadow-card sm:p-8 dark:bg-night-800">
+            <h2 class="font-heading text-xl font-bold md:text-2xl">Напишіть нам</h2>
+            <p class="mt-1 text-sm text-ink-muted">Поля з <span class="text-danger" aria-hidden="true">*</span><span class="sr-only">зірочкою</span> обов'язкові.</p>
+
+            <!-- Стани полів перемикаються атрибутами: помилка — aria-invalid="true", успіх — data-state="success" -->
+            <form id="contact-form" novalidate class="mt-6 space-y-5">
+              <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div>
+                  <label for="contact-name" class="mb-1.5 block text-sm font-medium">Ім'я <span class="text-danger" aria-hidden="true">*</span></label>
+                  <input id="contact-name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="50" required aria-describedby="contact-name-error"
+                    class="block min-h-[48px] w-full rounded-card border-2 border-cream-muted bg-cream px-4 py-2.5 text-base placeholder:text-ink-muted focus:border-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger/5 data-[state=success]:border-success" />
+                  <p id="contact-name-error" class="mt-1.5 min-h-[1.25rem] text-sm text-danger" aria-live="polite"></p>
+                </div>
+                <div>
+                  <label for="contact-email" class="mb-1.5 block text-sm font-medium">Email <span class="text-danger" aria-hidden="true">*</span></label>
+                  <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="name@gmail.com" required aria-describedby="contact-email-error"
+                    class="block min-h-[48px] w-full rounded-card border-2 border-cream-muted bg-cream px-4 py-2.5 text-base placeholder:text-ink-muted focus:border-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger/5 data-[state=success]:border-success" />
+                  <p id="contact-email-error" class="mt-1.5 min-h-[1.25rem] text-sm text-danger" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div>
+                  <label for="contact-phone" class="mb-1.5 block text-sm font-medium">Телефон <span class="text-danger" aria-hidden="true">*</span></label>
+                  <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="19" placeholder="+380 (50) 123-45-67" required aria-describedby="contact-phone-hint contact-phone-error"
+                    class="block min-h-[48px] w-full rounded-card border-2 border-cream-muted bg-cream px-4 py-2.5 text-base tabular-nums placeholder:text-ink-muted focus:border-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger/5 data-[state=success]:border-success" />
+                  <p id="contact-phone-hint" class="mt-1.5 text-xs text-ink-muted">Просто вводьте цифри — маска підставиться сама.</p>
+                  <p id="contact-phone-error" class="min-h-[1.25rem] text-sm text-danger" aria-live="polite"></p>
+                </div>
+                <div>
+                  <label for="contact-topic" class="mb-1.5 block text-sm font-medium">Тема</label>
+                  <select id="contact-topic" name="topic" class="block min-h-[48px] w-full cursor-pointer rounded-card border-2 border-cream-muted bg-cream px-4 py-2.5 text-base focus:border-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20">
+                    <option value="trip">Запитання про поїздку</option>
+                    <option value="booking">Моя заявка на бронювання</option>
+                    <option value="documents">Документи та візи</option>
+                    <option value="partners">Співпраця</option>
+                    <option value="other">Інше</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-message" class="mb-1.5 block text-sm font-medium">Повідомлення <span class="text-danger" aria-hidden="true">*</span></label>
+                <textarea id="contact-message" name="message" rows="5" maxlength="1000" required aria-describedby="contact-message-counter contact-message-error"
+                  class="block min-h-[140px] w-full resize-y rounded-card border-2 border-cream-muted bg-cream px-4 py-2.5 text-base placeholder:text-ink-muted focus:border-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger/5 data-[state=success]:border-success"></textarea>
+                <div class="mt-1.5 flex justify-between gap-3 text-sm">
+                  <p id="contact-message-error" class="min-h-[1.25rem] text-danger" aria-live="polite"></p>
+                  <p id="contact-message-counter" class="shrink-0 tabular-nums text-ink-muted"><span>0</span> / 1000</p>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-start gap-3">
+                  <input id="contact-agreement" name="agreement" type="checkbox" required aria-describedby="contact-agreement-error"
+                    class="mt-0.5 h-6 w-6 shrink-0 cursor-pointer accent-brand aria-[invalid=true]:outline aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-danger" />
+                  <label for="contact-agreement" class="cursor-pointer text-sm leading-6 text-ink-muted">
+                    Я погоджуюсь з
+                    <a href="privacy.html" target="_blank" rel="noopener" class="font-medium text-brand underline underline-offset-2 hover:text-brand-hover dark:text-brand-light">політикою конфіденційності</a>
+                    <span class="text-danger" aria-hidden="true">*</span>
+                  </label>
+                </div>
+                <p id="contact-agreement-error" class="mt-1 min-h-[1.25rem] text-sm text-danger" aria-live="polite"></p>
+              </div>
+
+              <button type="submit" class="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-brand px-8 font-heading text-base font-semibold text-white transition duration-150 hover:bg-brand-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.98] md:w-auto">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Надіслати
+              </button>
+            </form>
+          </div>
+
+          <!-- ===================== КОНТАКТИ + КАРТА ===================== -->
+          <aside aria-labelledby="office-title" class="space-y-6">
+            <div class="rounded-panel bg-white p-5 shadow-card sm:p-8 dark:bg-night-800">
+              <h2 id="office-title" class="font-heading text-xl font-bold md:text-2xl">Наш офіс</h2>
+              <address class="mt-4 not-italic">
+                <ul class="space-y-4">
+                  <li class="flex gap-4">
+                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream-muted text-brand dark:text-brand-light" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+                    <span><span class="block text-sm text-ink-muted">Телефон</span><a href="tel:+380501234567" class="font-semibold hover:text-brand hover:underline dark:hover:text-brand-light">+38 (050) 123 45 67</a></span>
+                  </li>
+                  <li class="flex gap-4">
+                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream-muted text-brand dark:text-brand-light" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+                    <span><span class="block text-sm text-ink-muted">Email</span><a href="mailto:hello@travelforpeople.com" class="break-all font-semibold hover:text-brand hover:underline dark:hover:text-brand-light">hello@travelforpeople.com</a></span>
+                  </li>
+                  <li class="flex gap-4">
+                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream-muted text-brand dark:text-brand-light" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                    <span><span class="block text-sm text-ink-muted">Адреса</span><span class="font-semibold">Львів, вул. Городоцька, 15</span></span>
+                  </li>
+                  <li class="flex gap-4">
+                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream-muted text-brand dark:text-brand-light" aria-hidden="true"><i class="fa-regular fa-clock"></i></span>
+                    <span><span class="block text-sm text-ink-muted">Графік роботи</span><span class="font-semibold">Пн–Пт 9:00–19:00, Сб 10:00–16:00</span></span>
+                  </li>
+                </ul>
+              </address>
+            </div>
+
+            <!-- Карта. Посилання в підписі — доступна альтернатива для тих, кому незручно працювати з картою в iframe -->
+            <figure class="rounded-panel bg-white p-3 shadow-card dark:bg-night-800">
+              <iframe
+                src="https://maps.google.com/maps?q=%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C%20%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D0%BE%D1%86%D1%8C%D0%BA%D0%B0%2015&amp;z=15&amp;hl=uk&amp;output=embed"
+                title="Карта: офіс Travel for people, Львів, вул. Городоцька, 15"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+                class="embed embed--map"
+              ></iframe>
+              <figcaption class="px-2 pb-1 pt-3 text-sm">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C%20%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D0%BE%D1%86%D1%8C%D0%BA%D0%B0%2015" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand hover:underline dark:text-brand-light"
+                  >Відкрити в Google Картах<span class="sr-only"> (відкривається в новій вкладці)</span></a>
+              </figcaption>
+            </figure>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Модальне вікно успішної відправки: нативний <dialog> + showModal() -->
+    <dialog
+      id="contact-success"
+      aria-labelledby="contact-success-title"
+      aria-describedby="contact-success-text"
+      class="m-auto w-[calc(100%-2rem)] max-w-md rounded-panel bg-white p-0 text-ink shadow-floating dark:bg-night-800"
+    >
+      <div class="p-6 text-center md:p-8">
+        <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success/15 text-2xl text-success" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+        <h2 id="contact-success-title" class="mt-4 font-heading text-xl font-bold md:text-2xl">Дякуємо, повідомлення надіслано!</h2>
+        <p id="contact-success-text" class="mt-2 text-ink-muted">Ми відповімо на ваш email протягом робочого дня.</p>
+        <button type="button" data-dialog-close class="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-brand px-6 font-heading text-base font-semibold text-white hover:bg-brand-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus">
+          Закрити
+        </button>
+      </div>
+    </dialog>
+
+    <!-- @partial footer -->
+    <footer class="bg-brand-strong text-white/85 dark:bg-night-900 dark:ring-1 dark:ring-night-700">
+      <h2 class="sr-only">Інформація про сайт</h2>
+      <div
+        class="mx-auto grid max-w-container grid-cols-1 gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8 lg:py-16"
+      >
+        <!-- 1. Логотип та опис -->
+        <div>
+          <a
+            href="index.html"
+            class="inline-flex items-center gap-2.5 rounded-lg font-heading text-lg font-bold text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <img
+              src="assets/images/logo.webp"
+              alt=""
+              width="30"
+              height="30"
+              loading="lazy"
+              class="h-[30px] w-[30px] object-contain brightness-0 invert"
+            />
+            <span>Travel for people</span>
+          </a>
+          <p class="mt-3 max-w-xs text-sm text-white/85">
+            Плануємо подорожі з України під ваш бюджет: рахуємо дорогу й житло, а менеджер бронює все за вас.
+          </p>
+          <ul class="mt-5 flex gap-3">
+            <li>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram (відкривається в новій вкладці)"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-lg text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-brand-strong focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
+                ><i class="fa-brands fa-instagram" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook (відкривається в новій вкладці)"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-lg text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-brand-strong focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
+                ><i class="fa-brands fa-facebook-f" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://t.me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Telegram (відкривається в новій вкладці)"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-lg text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-brand-strong focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
+                ><i class="fa-brands fa-telegram" aria-hidden="true"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 2. Сторінки -->
+        <nav aria-labelledby="footer-nav-title">
+          <h3 id="footer-nav-title" class="mb-4 font-heading text-base font-bold text-white">Сторінки</h3>
+          <ul class="flex flex-col gap-1 text-white/85">
+            <li><a href="index.html" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Головна</a></li>
+            <li><a href="tours.html" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Напрямки</a></li>
+            <li><a href="calculator.html" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Калькулятор подорожі</a></li>
+            <li><a href="about.html" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Про нас</a></li>
+            <li><a href="contacts.html" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <!-- 3. Корисне -->
+        <nav aria-labelledby="footer-useful-title">
+          <h3 id="footer-useful-title" class="mb-4 font-heading text-base font-bold text-white">Корисне</h3>
+          <ul class="flex flex-col gap-1 text-white/85">
+            <li><a href="calculator.html?mode=tickets" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Розрахунок квитків</a></li>
+            <li><a href="calculator.html?mode=stay" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Розрахунок житла</a></li>
+            <li><a href="about.html#faq" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Часті запитання</a></li>
+            <li><a href="privacy.html" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Політика конфіденційності</a></li>
+          </ul>
+        </nav>
+
+        <!-- 4. Контакти -->
+        <div>
+          <h3 class="mb-4 font-heading text-base font-bold text-white">Контакти</h3>
+          <address class="not-italic">
+            <ul class="flex flex-col gap-1 text-sm text-white/85">
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-phone w-4" aria-hidden="true"></i>
+                <a href="tel:+380501234567" class="inline-block rounded py-3 transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">+38&nbsp;(050)&nbsp;123&nbsp;45&nbsp;67</a>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-envelope w-4" aria-hidden="true"></i>
+                <a href="mailto:hello@travelforpeople.com" class="inline-block break-all rounded py-3 transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">hello@travelforpeople.com</a>
+              </li>
+              <li class="flex items-center gap-2 py-1.5">
+                <i class="fa-solid fa-location-dot w-4" aria-hidden="true"></i>
+                Львів, вул. Городоцька, 15
+              </li>
+              <li class="flex items-start gap-2 py-1.5">
+                <i class="fa-regular fa-clock mt-1 w-4" aria-hidden="true"></i>
+                <span>Пн–Пт 9:00–19:00<br />Сб 10:00–16:00</span>
+              </li>
+            </ul>
+          </address>
+        </div>
+      </div>
+
+      <div class="border-t border-white/15">
+        <div class="mx-auto flex max-w-container flex-col gap-2 px-4 py-6 text-sm text-white/85 sm:flex-row sm:justify-between sm:px-6">
+          <p>© <span data-year>2026</span> Travel for people. Ціни на сайті орієнтовні.</p>
+          <p>Навчальний проєкт: HTML5, Tailwind CSS, JavaScript.</p>
+        </div>
+      </div>
+    </footer>
+    <!-- @end footer -->
+
+    <!-- Скрипти: defer виконує їх по черзі після розбору HTML -->
+    <script src="assets/js/theme.js" defer></script>
+    <script src="assets/js/site.js" defer></script>
+    <script src="assets/js/validation-rules.js" defer></script>
+    <script src="assets/js/contact-form.js" defer></script>
+  </body>
+</html>

@@ -5,12 +5,23 @@
 // Оптимізація: локальні таблиці стилів (<link rel="stylesheet" href="…css">)
 // у dist/*.html вбудовуються в <style>. Так браузеру не треба чекати на окремі
 // CSS-запити перед першим відмальовуванням (Lighthouse: render-blocking resources).
-import { cpSync, rmSync, readFileSync, writeFileSync } from "node:fs";
+//
+// Аналітика: скрипт Vercel Web Analytics (/_vercel/insights/script.js) існує лише
+// на Vercel, тому додається тільки в dist/ — локально сторінки працюють без 404.
+import { cpSync, rmSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 const OUT_DIR = "dist";
-const SITE_FILES = ["index.html", "css", "assets", "feedback-form", "robots.txt", "sitemap.xml"];
-const HTML_PAGES = ["index.html", "feedback-form/index.html"];
+const HTML_PAGES = readdirSync(".").filter((file) => file.endsWith(".html"));
+const SITE_FILES = [...HTML_PAGES, "css", "assets", "data", "robots.txt", "sitemap.xml"];
+
+const ANALYTICS = `
+    <!-- Vercel Web Analytics: знеособлена статистика відвідувань, без cookie -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>`;
 
 rmSync(OUT_DIR, { recursive: true, force: true });
 for (const file of SITE_FILES) {
@@ -48,14 +59,16 @@ const LOCAL_STYLESHEET = /<link\s+rel="stylesheet"\s+href="(?!https?:)([^"]+\.cs
 for (const page of HTML_PAGES) {
   const htmlPath = `${OUT_DIR}/${page}`;
   let inlined = 0;
-  const html = readFileSync(htmlPath, "utf8").replace(LOCAL_STYLESHEET, (tag, href) => {
-    const cssFile = path.posix.join(path.posix.dirname(page), href);
-    const css = rebaseUrls(readFileSync(cssFile, "utf8"), cssFile, page);
-    inlined++;
-    return `<style>${minifyCss(css)}</style>`;
-  });
+  const html = readFileSync(htmlPath, "utf8")
+    .replace(LOCAL_STYLESHEET, (tag, href) => {
+      const cssFile = path.posix.join(path.posix.dirname(page), href);
+      const css = rebaseUrls(readFileSync(cssFile, "utf8"), cssFile, page);
+      inlined++;
+      return `<style>${minifyCss(css)}</style>`;
+    })
+    .replace(/\n\s*<\/head>/, ANALYTICS);
   writeFileSync(htmlPath, html);
-  console.log(`  ${page}: вбудовано таблиць стилів — ${inlined}`);
+  console.log(`  ${page}: вбудовано таблиць стилів — ${inlined}, додано аналітику`);
 }
 
 console.log(`Built ${OUT_DIR}/: ${SITE_FILES.join(", ")}`);

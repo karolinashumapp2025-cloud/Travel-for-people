@@ -2,9 +2,11 @@
   "name": "travel-for-people",
   "private": true,
   "scripts": {
-    "build:css": "tailwindcss -c tailwind/landing.config.js -i tailwind/input.css -o css/tailwind.css --minify && tailwindcss -c tailwind/feedback.config.js -i tailwind/input.css -o feedback-form/assets/css/tailwind.css --minify",
+    "build:css": "tailwindcss -c tailwind/site.config.js -i tailwind/input.css -o css/tailwind.css --minify",
+    "layout": "node scripts/layout.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/calculator.test.mjs"
+    "test": "node --test tests/calculator.test.mjs tests/validation.test.mjs",
+    "check": "node scripts/layout.mjs --check && npm test"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"

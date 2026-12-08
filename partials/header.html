@@ -1,0 +1,98 @@
+    <!-- Посилання для клавіатурної навігації: дозволяє пропустити шапку -->
+    <a
+      href="#main"
+      class="sr-only rounded-full bg-brand px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100]"
+      >Перейти до основного вмісту</a
+    >
+
+    <header class="sticky top-0 z-50 bg-white shadow-header dark:bg-night-900 dark:shadow-none dark:ring-1 dark:ring-night-700">
+      <div
+        class="mx-auto flex min-h-[72px] max-w-container items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:min-h-[80px] lg:gap-6"
+      >
+        <a
+          href="index.html"
+          class="flex min-w-0 items-center gap-2 rounded-lg font-heading text-base font-bold text-brand-strong focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus dark:text-brand-light sm:gap-2.5 sm:text-lg"
+        >
+          <img
+            src="assets/images/logo.webp"
+            alt=""
+            width="34"
+            height="34"
+            class="h-8 w-8 shrink-0 object-contain dark:brightness-125 lg:h-[34px] lg:w-[34px]"
+          />
+          <span class="whitespace-nowrap">Travel for people</span>
+        </a>
+
+        <!-- Десктопна навігація: з md. Поточна сторінка — aria-current="page" (ставить scripts/layout.mjs) -->
+        <nav aria-label="Основна навігація" class="hidden md:block">
+          <ul class="flex items-center gap-4 lg:gap-7">
+            <li><a href="index.html" data-nav="index" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Головна</a></li>
+            <li><a href="tours.html" data-nav="tours" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Напрямки</a></li>
+            <li><a href="calculator.html" data-nav="calculator" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Калькулятор</a></li>
+            <li><a href="about.html" data-nav="about" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Про нас</a></li>
+            <li><a href="contacts.html" data-nav="contacts" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex shrink-0 items-center gap-1 sm:gap-3">
+          <!-- Перемикач теми: іконка місяця у світлій темі, сонця — у темній (утиліти dark:) -->
+          <button
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="Увімкнути темну тему"
+            title="Змінити тему"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-strong transition-colors duration-200 hover:bg-cream focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus dark:text-brand-light dark:hover:bg-night-700"
+          >
+            <i class="fa-solid fa-moon text-lg dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden text-lg dark:inline" aria-hidden="true"></i>
+          </button>
+
+          <!-- CTA: з md — кругла кнопка-іконка, з xl — повний текст; на мобільних — у меню -->
+          <a
+            href="calculator.html"
+            class="hidden min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full bg-brand px-3 py-3 font-heading text-sm font-semibold text-white transition duration-200 hover:-translate-y-px hover:bg-brand-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus active:translate-y-0 md:inline-flex xl:px-6"
+          >
+            <span class="sr-only xl:not-sr-only">Розрахувати подорож</span>
+            <i class="fa-solid fa-calculator xl:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-right hidden xl:inline" aria-hidden="true"></i>
+          </a>
+
+          <!-- Гамбургер: лише на мобільних -->
+          <button
+            type="button"
+            id="menu-toggle"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            aria-label="Відкрити меню"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-strong transition-colors duration-200 hover:bg-cream focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus dark:text-brand-light dark:hover:bg-night-700 md:hidden"
+          >
+            <i class="fa-solid fa-bars text-xl" aria-hidden="true" data-menu-icon></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Мобільне меню -->
+      <nav
+        id="mobile-menu"
+        aria-label="Мобільна навігація"
+        class="hidden border-t border-cream-muted bg-white dark:border-night-700 dark:bg-night-900 md:hidden"
+      >
+        <div class="space-y-4 px-4 pb-6 pt-4 sm:px-6">
+          <ul class="flex flex-col">
+            <li><a href="index.html" data-nav="index" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Головна</a></li>
+            <li><a href="tours.html" data-nav="tours" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Напрямки</a></li>
+            <li><a href="calculator.html" data-nav="calculator" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Калькулятор</a></li>
+            <li><a href="about.html" data-nav="about" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Про нас</a></li>
+            <li><a href="contacts.html" data-nav="contacts" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Контакти</a></li>
+          </ul>
+          <a
+            href="calculator.html"
+            class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 font-heading text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            Розрахувати подорож
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </nav>
+    </header>

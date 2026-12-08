@@ -1,4 +1,4 @@
-// Тести ядра калькулятора (assets/js/calculator/core.js + data.js).
+// Тести ядра калькулятора (assets/js/calculator/core.js + data.js + data/data.json).
 // Запуск без npm-залежностей:  node --test tests/
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -14,6 +14,11 @@ for (const file of ["data.js", "core.js"]) {
 const { core, data } = context.TravelCalc;
 // Об'єкти з vm-контексту мають «чужий» прототип — для deepEqual робимо їх звичайними
 const plain = (value) => JSON.parse(JSON.stringify(value));
+
+// На сайті напрямки приходять із data/data.json (fetch у shared.js) — тут читаємо той самий файл
+const siteJson = JSON.parse(readFileSync(new URL("../data/data.json", import.meta.url), "utf8"));
+Object.assign(data, core.normalizeSiteData(siteJson));
+const GROUND = siteJson.groundToHub.price;
 const prague = data.DESTINATIONS.praha.prices;
 const base = { mode: "full", prices: prague, people: 1, nights: 3, transport: "plane", stay: "hotel3", roundtrip: true, extras: [] };
 
@@ -57,17 +62,42 @@ test("resolveDestination: місто, країна, невідоме, без л�
   assert.equal(core.resolveDestination("  LONDON ", data).key, "london");
   assert.equal(core.resolveDestination("Краків, Польща", data).key, "krakow"); // місто важливіше за країну
   assert.equal(core.resolveDestination("Тбілісі", data).status, "unknown");
+  assert.equal(core.resolveDestination("Тбілісі", data).prices, data.DEFAULT_PRICES);
   assert.equal(core.resolveDestination("", data).status, "empty");
   assert.equal(core.resolveDestination("12345", data).code, "letters");
   assert.equal(core.resolveDestination("а".repeat(81), data, 80).code, "long");
 });
 
-test("calculateTrip: Прага, 1 особа, 3 ночі, літак + готель 3★", () => {
+test("normalizeSiteData: переліт через Польщу = дорога до аеропорту + рейс", () => {
+  const prague = siteJson.destinations.find((d) => d.id === "praha");
+  assert.equal(data.DESTINATIONS.praha.prices.transport.plane, prague.prices.transport.flight + GROUND);
+  // З України прямих рейсів немає: до Львова й Одеси літака немає зовсім
+  assert.equal(data.DESTINATIONS.lviv.prices.transport.plane, null);
+  assert.equal(data.DESTINATIONS.odesa.prices.transport.plane, null);
+  // До Польщі летіти через Польщу немає сенсу
+  assert.equal(data.DESTINATIONS.krakow.prices.transport.plane, null);
+  assert.equal(data.DESTINATIONS.praha.hub, "Краків");
+  // Кожен напрямок, куди можна полетіти, має аеропорт пересадки
+  for (const d of siteJson.destinations) {
+    if (d.prices.transport.flight !== null) assert.ok(d.hub, `немає hub для ${d.id}`);
+  }
+});
+
+test("normalizeSiteData: зіпсований файл — зрозуміла помилка", () => {
+  assert.throws(() => core.normalizeSiteData(null), /destinations/);
+  assert.throws(() => core.normalizeSiteData({ destinations: [{}] }), /жодного/);
+  // Від'ємна чи текстова ціна стає null, а не ламає розрахунок
+  const odd = core.normalizeSiteData({ destinations: [{ id: "x", city: "X", prices: { transport: { bus: -5, train: "10" } } }] });
+  assert.equal(odd.DESTINATIONS.x.prices.transport.bus, null);
+  assert.equal(odd.DESTINATIONS.x.prices.transport.train, null);
+});
+
+test("calculateTrip: Прага, 1 особа, 3 ночі, переліт через Польщу + готель 3★", () => {
   const r = core.calculateTrip(base, data);
-  assert.equal(r.tickets, 160); // 80 × 1 × 2
+  assert.equal(r.tickets, (60 + GROUND) * 2); // (рейс + дорога до Кракова) × 1 × 2
   assert.equal(r.stay, 225); // 75 × 1 номер × 3
   assert.equal(r.extras, null);
-  assert.equal(r.total, 385);
+  assert.equal(r.total, (60 + GROUND) * 2 + 225);
 });
 
 test("calculateTrip: додаткові послуги і авто", () => {

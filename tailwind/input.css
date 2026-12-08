@@ -1,3 +1,43 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Кольори теми (RGB-канали для модифікаторів прозорості, напр. bg-danger/5).
+   Світла тема — :root, темна — .dark (клас ставить assets/js/theme.js). */
+@layer base {
+  :root {
+    --tfp-cream: 245 243 230; /* #f5f3e6 — фон сторінки й полів */
+    --tfp-cream-muted: 239 237 220; /* #efeddc — кружечки іконок, смуги */
+    --tfp-ink: 40 48 28; /* #28301c — основний текст */
+    --tfp-ink-muted: 99 103 90; /* #63675a — другорядний текст */
+    --tfp-focus: 47 93 204; /* #2f5dcc */
+    --tfp-success: 46 125 50; /* #2e7d32 */
+    --tfp-danger: 179 38 30; /* #b3261e */
+    color-scheme: light;
+  }
+
+  .dark {
+    --tfp-cream: 16 19 11; /* #10130b — фон сторінки й полів у темній темі */
+    --tfp-cream-muted: 44 52 34; /* #2c3422 */
+    --tfp-ink: 236 238 227; /* #eceee3 */
+    --tfp-ink-muted: 178 183 163; /* #b2b7a3 (контраст 8:1 з night-800) */
+    --tfp-focus: 138 172 255; /* #8aacff */
+    --tfp-success: 129 199 132; /* #81c784 */
+    --tfp-danger: 255 138 128; /* #ff8a80 */
+    color-scheme: dark;
+  }
+
+  /* Плавна зміна теми, але не під час першого завантаження й не для «зменшеного руху» */
+  @media (prefers-reduced-motion: no-preference) {
+    html.theme-ready body,
+    html.theme-ready header,
+    html.theme-ready footer,
+    html.theme-ready main section,
+    html.theme-ready article {
+      transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+    }
+  }
+}

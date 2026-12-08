@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="uk" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Калькулятор вартості подорожі й бронювання | Travel for people</title>
+    <meta name="description" content="Порахуйте квитки, житло, страховку й трансфер у гривнях, доларах, євро чи фунтах за курсом НБУ — і залиште заявку на бронювання." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://travel-for-people.vercel.app/calculator" />
+
+    <!-- Open Graph і Twitter Card: картка сайту в соцмережах і месенджерах -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="Travel for people" />
+    <meta property="og:title" content="Калькулятор вартості подорожі — Travel for people" />
+    <meta property="og:description" content="Порахуйте квитки, житло, страховку й трансфер у гривнях, доларах, євро чи фунтах за курсом НБУ — і залиште заявку на бронювання." />
+    <meta property="og:url" content="https://travel-for-people.vercel.app/calculator" />
+    <meta property="og:image" content="https://travel-for-people.vercel.app/assets/images/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Travel for people — планування подорожей за бюджетом" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Калькулятор вартості подорожі — Travel for people" />
+    <meta name="twitter:description" content="Порахуйте квитки, житло, страховку й трансфер у гривнях, доларах, євро чи фунтах за курсом НБУ — і залиште заявку на бронювання." />
+    <meta name="twitter:image" content="https://travel-for-people.vercel.app/assets/images/og-image.jpg" />
+
+    <!-- Тема до першого відмальовування (без «блимання»): збережений вибір або тема системи.
+         Перемикач і збереження в localStorage — assets/js/theme.js -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("tfp-theme");
+          var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+
+    <!-- Шрифти й іконки — локально (Font Awesome — підмножина лише з потрібними іконками) -->
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="assets/vendor/fontawesome/fa-subset.css" />
+    <!-- Власні стилі (компоненти бібліотек, темна тема для них) -->
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Tailwind CSS 3.4, зібраний заздалегідь: npm run build:css (tailwind/site.config.js) -->
+    <link rel="stylesheet" href="css/tailwind.css" />
+  </head>
+  <body data-page="calculator" class="bg-cream font-sans text-base leading-normal text-ink antialiased">
+    <!-- @partial header -->
+    <!-- Посилання для клавіатурної навігації: дозволяє пропустити шапку -->
+    <a
+      href="#main"
+      class="sr-only rounded-full bg-brand px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100]"
+      >Перейти до основного вмісту</a
+    >
+
+    <header class="sticky top-0 z-50 bg-white shadow-header dark:bg-night-900 dark:shadow-none dark:ring-1 dark:ring-night-700">
+      <div
+        class="mx-auto flex min-h-[72px] max-w-container items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:min-h-[80px] lg:gap-6"
+      >
+        <a
+          href="index.html"
+          class="flex min-w-0 items-center gap-2 rounded-lg font-heading text-base font-bold text-brand-strong focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus dark:text-brand-light sm:gap-2.5 sm:text-lg"
+        >
+          <img
+            src="assets/images/logo.webp"
+            alt=""
+            width="34"
+            height="34"
+            class="h-8 w-8 shrink-0 object-contain dark:brightness-125 lg:h-[34px] lg:w-[34px]"
+          />
+          <span class="whitespace-nowrap">Travel for people</span>
+        </a>
+
+        <!-- Десктопна навігація: з md. Поточна сторінка — aria-current="page" (ставить scripts/layout.mjs) -->
+        <nav aria-label="Основна навігація" class="hidden md:block">
+          <ul class="flex items-center gap-4 lg:gap-7">
+            <li><a href="index.html" data-nav="index" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Головна</a></li>
+            <li><a href="tours.html" data-nav="tours" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Напрямки</a></li>
+            <li><a href="calculator.html" data-nav="calculator" aria-current="page" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Калькулятор</a></li>
+            <li><a href="about.html" data-nav="about" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Про нас</a></li>
+            <li><a href="contacts.html" data-nav="contacts" class="rounded py-2 text-sm font-medium transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-brand-light dark:aria-[current=page]:text-brand-light">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex shrink-0 items-center gap-1 sm:gap-3">
+          <!-- Перемикач теми: іконка місяця у світлій темі, сонця — у темній (утиліти dark:) -->
+          <button
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="Увімкнути темну тему"
+            title="Змінити тему"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-strong transition-colors duration-200 hover:bg-cream focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus dark:text-brand-light dark:hover:bg-night-700"
+          >
+            <i class="fa-solid fa-moon text-lg dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden text-lg dark:inline" aria-hidden="true"></i>
+          </button>
+
+          <!-- CTA: з md — кругла кнопка-іконка, з xl — повний текст; на мобільних — у меню -->
+          <a
+            href="calculator.html"
+            class="hidden min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full bg-brand px-3 py-3 font-heading text-sm font-semibold text-white transition duration-200 hover:-translate-y-px hover:bg-brand-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus active:translate-y-0 md:inline-flex xl:px-6"
+          >
+            <span class="sr-only xl:not-sr-only">Розрахувати подорож</span>
+            <i class="fa-solid fa-calculator xl:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-right hidden xl:inline" aria-hidden="true"></i>
+          </a>
+
+          <!-- Гамбургер: лише на мобільних -->
+          <button
+            type="button"
+            id="menu-toggle"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            aria-label="Відкрити меню"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-strong transition-colors duration-200 hover:bg-cream focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus dark:text-brand-light dark:hover:bg-night-700 md:hidden"
+          >
+            <i class="fa-solid fa-bars text-xl" aria-hidden="true" data-menu-icon></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Мобільне меню -->
+      <nav
+        id="mobile-menu"
+        aria-label="Мобільна навігація"
+        class="hidden border-t border-cream-muted bg-white dark:border-night-700 dark:bg-night-900 md:hidden"
+      >
+        <div class="space-y-4 px-4 pb-6 pt-4 sm:px-6">
+          <ul class="flex flex-col">
+            <li><a href="index.html" data-nav="index" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Головна</a></li>
+            <li><a href="tours.html" data-nav="tours" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Напрямки</a></li>
+            <li><a href="calculator.html" data-nav="calculator" aria-current="page" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Калькулятор</a></li>
+            <li><a href="about.html" data-nav="about" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Про нас</a></li>
+            <li><a href="contacts.html" data-nav="contacts" class="block rounded-lg px-3 py-3 font-medium transition-colors duration-200 hover:bg-cream hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus aria-[current=page]:bg-cream aria-[current=page]:font-semibold aria-[current=page]:text-brand-strong dark:hover:bg-night-700 dark:hover:text-brand-light dark:aria-[current=page]:bg-night-700 dark:aria-[current=page]:text-brand-light">Контакти</a></li>
+          </ul>
+          <a
+            href="calculator.html"
+            class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 font-heading text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            Розрахувати подорож
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+    <!-- @end header -->
+
+    <main id="main">
+      <section
+        id="calculator"
+        aria-labelledby="calc-title"
+        aria-busy="true"
+        class="pt-10 md:pt-14"
+      >
+        <div id="calc-container" class="mx-auto max-w-container px-4 sm:px-6">
+          <header id="calc-header" class="text-center">
+            <p class="font-heading text-sm font-semibold uppercase tracking-wider text-brand dark:text-brand-light">Крок 1 · розрахунок, крок 2 · бронювання</p>
+            <h1
+              id="calc-title"
+              tabindex="-1"
+              class="mt-2 font-heading text-3xl font-extrabold focus:outline-none sm:text-4xl"
+            >
+              Калькулятор вартості подорожі
+            </h1>
+            <p
+              id="calc-subtitle"
+              class="mx-auto mt-3 max-w-2xl text-base text-ink-muted md:text-lg"
+            >
+              Оберіть напрямок, транспорт і житло — калькулятор одразу покаже, скільки коштуватиме
+              поїздка, і порівняє суму з вашим бюджетом. Якщо все влаштовує, натисніть
+              «Забронювати»: менеджер передзвонить і забронює квитки та житло за вас.
+            </p>
+          </header>
+
+          <!-- Помилка завантаження data/data.json (показує widget.js) -->
+          <div
+            id="calc-load-error"
+            role="alert"
+            class="mx-auto mt-8 hidden max-w-2xl rounded-card border-2 border-danger/40 bg-danger/5 p-5 text-center"
+          >
+            <p class="font-semibold text-danger">Не вдалося завантажити довідник цін.</p>
+            <p class="mt-1 text-sm text-ink-muted">Перевірте з'єднання з інтернетом і спробуйте ще раз.</p>
+            <button
+              id="calc-load-retry"
+              type="button"
+              class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand px-6 font-heading text-sm font-semibold text-white hover:bg-brand-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Спробувати ще раз
+            </button>
+          </div>
+
+          <div
+            id="calc-layout"
+            class="mt-10 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-8"
+          >
+            <!-- ========== ФОРМА ========== -->
+            <form
+              id="calc-form"
+              aria-labelledby="calc-title"
+              action="#"
+              method="get"
+              novalidate
+              class="space-y-8 rounded-panel bg-white p-5 shadow-card sm:p-8 dark:bg-night-800"
+            >
+              <!-- ① Що розраховуємо -->
+              <fieldset id="calc-mode-group" class="min-w-0">
+                <legend
+                  id="calc-mode-legend"
+                  class="mb-3 flex items-center gap-3 font-heading text-lg font-bold"
+                >
+                  <span
+                    id="calc-mode-step"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong dark:text-brand-light"
+                    aria-hidden="true"
+                    >1</span
+                  >
+                  Що розраховуємо
+                </legend>
+                <div
+                  id="calc-mode-options"
+                  class="grid grid-cols-3 gap-1 rounded-card bg-cream p-1.5 sm:inline-grid sm:gap-2 sm:rounded-full"
+                >
+                  <label id="calc-mode-full-label" for="calc-mode-full" class="block">
+                    <input
+                      id="calc-mode-full"
+                      type="radio"
+                      name="mode"
+                      value="full"
+                      class="peer sr-only"
+                      checked
+                    />
+                    <span
+                      id="calc-mode-full-text"
+                      class="flex h-full min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 text-center font-heading text-xs font-semibold text-ink-muted transition-colors duration-200 hover:text-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus sm:px-5 sm:text-sm dark:hover:text-brand-light"
+                      ><i class="fa-solid fa-suitcase-rolling hidden sm:inline" aria-hidden="true"></i>Все</span
+                    >
+                  </label>
+                  <label id="calc-mode-tickets-label" for="calc-mode-tickets" class="block">
+                    <input
+                      id="calc-mode-tickets"
+                      type="radio"
+                      name="mode"
+                      value="tickets"
+                      class="peer sr-only"
+                    />
+                    <span
+                      id="calc-mode-tickets-text"
+                      class="flex h-full min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 text-center font-heading text-xs font-semibold text-ink-muted transition-colors duration-200 hover:text-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus sm:px-5 sm:text-sm dark:hover:text-brand-light"
+                      ><i class="fa-solid fa-ticket hidden sm:inline" aria-hidden="true"></i>Лише квитки</span
+                    >
+                  </label>
+                  <label id="calc-mode-stay-label" for="calc-mode-stay" class="block">
+                    <input
+                      id="calc-mode-stay"
+                      type="radio"
+                      name="mode"
+                      value="stay"
+                      class="peer sr-only"
+                    />
+                    <span
+                      id="calc-mode-stay-text"
+                      class="flex h-full min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 text-center font-heading text-xs font-semibold text-ink-muted transition-colors duration-200 hover:text-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus sm:px-5 sm:text-sm dark:hover:text-brand-light"
+                      ><i class="fa-solid fa-bed hidden sm:inline" aria-hidden="true"></i>Лише житло</span
+                    >
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- ② Куди -->
+              <fieldset id="calc-destination-group" class="min-w-0">
+                <legend
+                  id="calc-destination-legend"
+                  class="mb-3 flex items-center gap-3 font-heading text-lg font-bold"
+                >
+                  <span
+                    id="calc-destination-step"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong dark:text-brand-light"
+                    aria-hidden="true"
+                    >2</span
+                  >
+                  Куди їдемо
+                </legend>
+                <!-- Стан помилки: JS ставить aria-invalid="true" на input,
+                     а Tailwind-варіант has-[[aria-invalid=true]] фарбує рамку,
+                     фон і фокус-обведення в червоний — без зміни класів з JS -->
+                <label
+                  id="calc-destination-label"
+                  for="calc-destination"
+                  class="flex cursor-text items-center gap-3 rounded-card border-2 border-transparent bg-cream px-3.5 py-2.5 transition-colors duration-200 focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-focus has-[[aria-invalid=true]]:border-danger has-[[aria-invalid=true]]:bg-danger/5 has-[[aria-invalid=true]]:focus-within:outline-danger"
+                >
+                  <i class="fa-solid fa-location-dot text-xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                  <span id="calc-destination-field" class="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <span id="calc-destination-caption" class="text-xs font-medium text-ink-muted"
+                      >Місто або країна</span
+                    >
+                    <input
+                      id="calc-destination"
+                      type="text"
+                      name="destination"
+                      list="calc-destination-list"
+                      placeholder="Наприклад, Прага"
+                      autocomplete="off"
+                      maxlength="80"
+                      required
+                      aria-describedby="calc-destination-hint"
+                      class="w-full border-0 bg-transparent p-0 text-sm placeholder:text-ink-muted focus:outline-none aria-[invalid=true]:text-danger"
+                    />
+                  </span>
+                </label>
+                <!-- Варіанти підставляє widget.js з data/data.json -->
+                <datalist id="calc-destination-list"></datalist>
+                <!-- Підказка / помилка під полем: JS змінює лише текст, іконку й колір -->
+                <p
+                  id="calc-destination-hint"
+                  aria-live="polite"
+                  class="mt-1.5 flex items-start gap-1.5 px-1 text-xs text-ink-muted"
+                >
+                  <i id="calc-destination-hint-icon" data-msg-icon class="fa-solid mt-0.5 hidden shrink-0" aria-hidden="true"></i>
+                  <span id="calc-destination-hint-text" data-msg-text
+                    >Оберіть зі списку або введіть своє місто — для міст, яких немає в довіднику,
+                    рахуємо за середніми цінами.</span
+                  >
+                </p>
+              </fieldset>
+
+              <!-- ③ Скільки людей і ночей -->
+              <fieldset id="calc-counts-group" class="min-w-0">
+                <legend
+                  id="calc-counts-legend"
+                  class="mb-3 flex items-center gap-3 font-heading text-lg font-bold"
+                >
+                  <span
+                    id="calc-counts-step"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong dark:text-brand-light"
+                    aria-hidden="true"
+                    >3</span
+                  >
+                  Скільки
+                </legend>
+                <div id="calc-counts-grid" class="grid grid-cols-1 items-start gap-3 sm:grid-cols-2">
+                  <!-- Кількість людей: поле + повідомлення одразу під ним -->
+                  <div id="calc-people-wrap" class="min-w-0">
+                  <div
+                    id="calc-people-field"
+                    class="flex items-center justify-between gap-3 rounded-card border-2 border-transparent bg-cream px-3.5 py-2.5 transition-colors duration-200 has-[input:focus]:outline has-[input:focus]:outline-[3px] has-[input:focus]:outline-offset-2 has-[input:focus]:outline-focus has-[[aria-invalid=true]]:border-danger has-[[aria-invalid=true]]:bg-danger/5 has-[[aria-invalid=true]:focus]:outline-danger"
+                  >
+                    <label id="calc-people-label" for="calc-people" class="flex items-center gap-3 text-sm font-medium">
+                      <i class="fa-solid fa-user-group text-xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                      Людей
+                    </label>
+                    <div id="calc-people-stepper" class="flex items-center gap-1">
+                      <button
+                        id="calc-people-dec"
+                        type="button"
+                        aria-label="Зменшити кількість людей"
+                        aria-controls="calc-people"
+                        data-calc-step="-1"
+                        class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-white aria-disabled:hover:text-brand dark:bg-night-800 dark:text-brand-light dark:aria-disabled:hover:bg-night-800 dark:aria-disabled:hover:text-brand-light"
+                      >
+                        <i class="fa-solid fa-minus" aria-hidden="true"></i>
+                      </button>
+                      <input
+                        id="calc-people"
+                        type="number"
+                        name="people"
+                        inputmode="numeric"
+                        min="1"
+                        max="20"
+                        step="1"
+                        value="1"
+                        required
+                        aria-describedby="calc-people-hint"
+                        class="w-12 border-0 bg-transparent p-0 text-center font-heading text-lg font-semibold focus:outline-none aria-[invalid=true]:text-danger [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                      />
+                      <button
+                        id="calc-people-inc"
+                        type="button"
+                        aria-label="Збільшити кількість людей"
+                        aria-controls="calc-people"
+                        data-calc-step="1"
+                        class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-white aria-disabled:hover:text-brand dark:bg-night-800 dark:text-brand-light dark:aria-disabled:hover:bg-night-800 dark:aria-disabled:hover:text-brand-light"
+                      >
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <p id="calc-people-hint" aria-live="polite" class="mt-1.5 flex hidden items-start gap-1.5 px-1 text-xs text-ink-muted">
+                    <i id="calc-people-hint-icon" data-msg-icon class="fa-solid mt-0.5 hidden shrink-0" aria-hidden="true"></i>
+                    <span id="calc-people-hint-text" data-msg-text></span>
+                  </p>
+                  </div>
+
+                  <!-- Кількість ночей (ховається в режимі «Лише квитки») -->
+                  <div id="calc-nights-wrap" data-calc-section="stay" class="min-w-0">
+                  <div
+                    id="calc-nights-field"
+                    class="flex items-center justify-between gap-3 rounded-card border-2 border-transparent bg-cream px-3.5 py-2.5 transition-colors duration-200 has-[input:focus]:outline has-[input:focus]:outline-[3px] has-[input:focus]:outline-offset-2 has-[input:focus]:outline-focus has-[[aria-invalid=true]]:border-danger has-[[aria-invalid=true]]:bg-danger/5 has-[[aria-invalid=true]:focus]:outline-danger"
+                  >
+                    <label id="calc-nights-label" for="calc-nights" class="flex items-center gap-3 text-sm font-medium">
+                      <i class="fa-solid fa-moon text-xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                      Ночей
+                    </label>
+                    <div id="calc-nights-stepper" class="flex items-center gap-1">
+                      <button
+                        id="calc-nights-dec"
+                        type="button"
+                        aria-label="Зменшити кількість ночей"
+                        aria-controls="calc-nights"
+                        data-calc-step="-1"
+                        class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-white aria-disabled:hover:text-brand dark:bg-night-800 dark:text-brand-light dark:aria-disabled:hover:bg-night-800 dark:aria-disabled:hover:text-brand-light"
+                      >
+                        <i class="fa-solid fa-minus" aria-hidden="true"></i>
+                      </button>
+                      <input
+                        id="calc-nights"
+                        type="number"
+                        name="nights"
+                        inputmode="numeric"
+                        min="1"
+                        max="60"
+                        step="1"
+                        value="3"
+                        required
+                        aria-describedby="calc-nights-hint"
+                        class="w-12 border-0 bg-transparent p-0 text-center font-heading text-lg font-semibold focus:outline-none aria-[invalid=true]:text-danger [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                      />
+                      <button
+                        id="calc-nights-inc"
+                        type="button"
+                        aria-label="Збільшити кількість ночей"
+                        aria-controls="calc-nights"
+                        data-calc-step="1"
+                        class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-white aria-disabled:hover:text-brand dark:bg-night-800 dark:text-brand-light dark:aria-disabled:hover:bg-night-800 dark:aria-disabled:hover:text-brand-light"
+                      >
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <p id="calc-nights-hint" aria-live="polite" class="mt-1.5 flex hidden items-start gap-1.5 px-1 text-xs text-ink-muted">
+                    <i id="calc-nights-hint-icon" data-msg-icon class="fa-solid mt-0.5 hidden shrink-0" aria-hidden="true"></i>
+                    <span id="calc-nights-hint-text" data-msg-text></span>
+                  </p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- ④ Транспорт (ховається в режимі «Лише житло») -->
+              <fieldset id="calc-transport-group" data-calc-section="tickets" class="min-w-0">
+                <legend
+                  id="calc-transport-legend"
+                  class="mb-3 flex items-center gap-3 font-heading text-lg font-bold"
+                >
+                  <span
+                    id="calc-transport-step"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong dark:text-brand-light"
+                    aria-hidden="true"
+                    >4</span
+                  >
+                  Транспорт
+                </legend>
+                <div
+                  id="calc-transport-options"
+                  class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 xl:grid-cols-5"
+                >
+                  <label id="calc-transport-train-label" for="calc-transport-train" class="relative block">
+                    <input id="calc-transport-train" type="radio" name="transport" value="train" class="peer sr-only" checked />
+                    <span
+                      id="calc-transport-train-card"
+                      class="flex h-full min-h-[44px] cursor-pointer flex-col items-center gap-1 rounded-card border-2 border-cream bg-cream px-2 py-4 text-center transition duration-200 hover:border-brand/40 peer-checked:border-brand peer-checked:bg-white peer-checked:shadow-card peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus peer-disabled:cursor-not-allowed peer-disabled:opacity-50 dark:peer-checked:bg-night-800"
+                    >
+                      <i class="fa-solid fa-train text-2xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                      <span id="calc-transport-train-name" class="font-heading text-sm font-semibold">Потяг</span>
+                      <span id="calc-transport-train-price" class="text-xs text-ink-muted">від —</span>
+                    </span>
+                    <i class="fa-solid fa-circle-check absolute right-2 top-2 hidden text-brand peer-checked:block dark:text-brand-light" aria-hidden="true"></i>
+                  </label>
+
+                  <label id="calc-transport-bus-label" for="calc-transport-bus" class="relative block">
+                    <input id="calc-transport-bus" type="radio" name="transport" value="bus" class="peer sr-only" />
+                    <span
+                      id="calc-transport-bus-card"
+                      class="flex h-full min-h-[44px] cursor-pointer flex-col items-center gap-1 rounded-card border-2 border-cream bg-cream px-2 py-4 text-center transition duration-200 hover:border-brand/40 peer-checked:border-brand peer-checked:bg-white peer-checked:shadow-card peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus peer-disabled:cursor-not-allowed peer-disabled:opacity-50 dark:peer-checked:bg-night-800"
+                    >
+                      <i class="fa-solid fa-bus text-2xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                      <span id="calc-transport-bus-name" class="font-heading text-sm font-semibold">Автобус</span>
+                      <span id="calc-transport-bus-price" class="text-xs text-ink-muted">від —</span>
+                    </span>
+                    <i class="fa-solid fa-circle-check absolute right-2 top-2 hidden text-brand peer-checked:block dark:text-brand-light" aria-hidden="true"></i>
+                  </label>
+
+                  <label id="calc-transport-plane-label" for="calc-transport-plane" class="relative block">
+                    <input id="calc-transport-plane" type="radio" name="transport" value="plane" class="peer sr-only" />
+                    <span
+                      id="calc-transport-plane-card"
+                      class="flex h-full min-h-[44px] cursor-pointer flex-col items-center gap-1 rounded-card border-2 border-cream bg-cream px-2 py-4 text-center transition duration-200 hover:border-brand/40 peer-checked:border-brand peer-checked:bg-white peer-checked:shadow-card peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus peer-disabled:cursor-not-allowed peer-disabled:opacity-50 dark:peer-checked:bg-night-800"
+                    >
+                      <i class="fa-solid fa-plane text-2xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                      <span id="calc-transport-plane-name" class="font-heading text-sm font-semibold">Переліт</span>
+                      <span id="calc-transport-plane-note" class="text-[11px] leading-tight text-ink-muted">через Польщу</span>
+                      <span id="calc-transport-plane-price" class="text-xs text-ink-muted">від —</span>
+                    </span>
+                    <i class="fa-solid fa-circle-check absolute right-2 top-2 hidden text-brand peer-checked:block dark:text-brand-light" aria-hidden="true"></i>
+                  </label>
+
+                  <label id="calc-transport-car-label" for="calc-transport-car" class="relative block">
+                    <input id="calc-transport-car" type="radio" name="transport" value="car" class="peer sr-only" />
+                    <span
+                      id="calc-transport-car-card"
+                      class="flex h-full min-h-[44px] cursor-pointer flex-col items-center gap-1 rounded-card border-2 border-cream bg-cream px-2 py-4 text-center transition duration-200 hover:border-brand/40 peer-checked:border-brand peer-checked:bg-white peer-checked:shadow-card peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus peer-disabled:cursor-not-allowed peer-disabled:opacity-50 dark:peer-checked:bg-night-800"
+                    >
+                      <i class="fa-solid fa-car-side text-2xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                      <span id="calc-transport-car-name" class="font-heading text-sm font-semibold">Авто</span>
+                      <span id="calc-transport-car-note" class="text-[11px] leading-tight text-ink-muted">до 4 осіб</span>
+                      <span id="calc-transport-car-price" class="text-xs text-ink-muted">від —</span>
+                    </span>
+                    <i class="fa-solid fa-circle-check absolute right-2 top-2 hidden text-brand peer-checked:block dark:text-brand-light" aria-hidden="true"></i>
+                  </label>
+
+                  <label id="calc-transport-ferry-label" for="calc-transport-ferry" class="relative block">
+                    <input id="calc-transport-ferry" type="radio" name="transport" value="ferry" class="peer sr-only" />
+                    <span
+                      id="calc-transport-ferry-card"
+                      class="flex h-full min-h-[44px] cursor-pointer flex-col items-center gap-1 rounded-card border-2 border-cream bg-cream px-2 py-4 text-center transition duration-200 hover:border-brand/40 peer-checked:border-brand peer-checked:bg-white peer-checked:shadow-card peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus peer-disabled:cursor-not-allowed peer-disabled:opacity-50 dark:peer-checked:bg-night-800"
+                    >
+                      <i class="fa-solid fa-ferry text-2xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                      <span id="calc-transport-ferry-name" class="font-heading text-sm font-semibold">Пором</span>
+                      <span id="calc-transport-ferry-note" class="text-[11px] leading-tight text-ink-muted">автобус + пором</span>
+                      <span id="calc-transport-ferry-price" class="text-xs text-ink-muted">від —</span>
+                    </span>
+                    <i class="fa-solid fa-circle-check absolute right-2 top-2 hidden text-brand peer-checked:block dark:text-brand-light" aria-hidden="true"></i>
+                  </label>
+                </div>
+
+                <label
+                  id="calc-roundtrip-label"
+                  for="calc-roundtrip"
+                  class="mt-4 inline-flex min-h-[44px] cursor-pointer items-center gap-3 text-sm font-medium"
+                >
+                  <input
+                    id="calc-roundtrip"
+                    type="checkbox"
+                    name="roundtrip"
+                    value="yes"
+                    checked
+                    class="h-5 w-5 cursor-pointer rounded accent-brand"
+                  />
+                  Квитки туди й назад
+                </label>
+                <p id="calc-transport-hint" aria-live="polite" class="flex items-start gap-1.5 px-1 text-xs text-ink-muted">
+                  <i id="calc-transport-hint-icon" data-msg-icon class="fa-solid mt-0.5 hidden shrink-0" aria-hidden="true"></i>
+                  <span id="calc-transport-hint-text" data-msg-text
+                    >Ціни квитків — орієнтовно з Києва чи Львова, за людину. Прямих рейсів з України
+                    зараз немає, тому «Переліт» уже включає дорогу до аеропорту в Польщі.</span
+                  >
+                </p>
+              </fieldset>
+
+              <!-- ⑤ Житло (ховається в режимі «Лише квитки») -->
+              <fieldset id="calc-stay-group" data-calc-section="stay" class="min-w-0">
+                <legend
+                  id="calc-stay-legend"
+                  class="mb-3 flex items-center gap-3 font-heading text-lg font-bold"
+                >
+                  <span
+                    id="calc-stay-step"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong dark:text-brand-light"
+                    aria-hidden="true"
+                    >5</span
+                  >
+                  Житло
+                </legend>
+                <div
+                  id="calc-stay-options"
+                  class="grid grid-cols-2 gap-3 md:grid-cols-4"
+                >
+                  <label id="calc-stay-hostel-label" for="calc-stay-hostel" class="relative block">
+                    <input id="calc-stay-hostel" type="radio" name="stay" value="hostel" class="peer sr-only" />
+                    <span
+                      id="calc-stay-hostel-card"
+                      class="flex h-full min-h-[44px] cursor-pointer flex-col items-center gap-1 rounded-card border-2 border-cream bg-cream px-2 py-4 text-center transition duration-200 hover:border-brand/40 peer-checked:border-brand peer-checked:bg-white peer-checked:shadow-card peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus dark:peer-checked:bg-night-800"
+                    >
+                      <i class="fa-solid fa-bed text-2xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                      <span id="calc-stay-hostel-name" class="font-heading text-sm font-semibold">Хостел</span>
+                      <span id="calc-stay-hostel-desc" class="text-xs text-ink-muted">ліжко на людину</span>
+                      <span id="calc-stay-hostel-price" class="text-xs font-semibold text-brand-strong dark:text-brand-light">≈ — / ніч</span>
+                    </span>
+                    <i class="fa-solid fa-circle-check absolute right-2 top-2 hidden text-brand peer-checked:block dark:text-brand-light" aria-hidden="true"></i>
+                  </label>
+
+                  <label id="calc-stay-hotel3-label" for="calc-stay-hotel3" class="relative block">
+                    <input id="calc-stay-hotel3" type="radio" name="stay" value="hotel3" class="peer sr-only" checked />
+                    <span
+                      id="calc-stay-hotel3-card"
+                      class="flex h-full min-h-[44px] cursor-pointer flex-col items-center gap-1 rounded-card border-2 border-cream bg-cream px-2 py-4 text-center transition duration-200 hover:border-brand/40 peer-checked:border-brand peer-checked:bg-white peer-checked:shadow-card peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus dark:peer-checked:bg-night-800"
+                    >
+                      <i class="fa-solid fa-hotel text-2xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                      <span id="calc-stay-hotel3-name" class="font-heading text-sm font-semibold">Готель 3★</span>
+                      <span id="calc-stay-hotel3-desc" class="text-xs text-ink-muted">номер на 2 особи</span>
+                      <span id="calc-stay-hotel3-price" class="text-xs font-semibold text-brand-strong dark:text-brand-light">≈ — / ніч</span>
+                    </span>
+                    <i class="fa-solid fa-circle-check absolute right-2 top-2 hidden text-brand peer-checked:block dark:text-brand-light" aria-hidden="true"></i>
+                  </label>
+
+                  <label id="calc-stay-hotel5-label" for="calc-stay-hotel5" class="relative block">
+                    <input id="calc-stay-hotel5" type="radio" name="stay" value="hotel5" class="peer sr-only" />
+                    <span
+                      id="calc-stay-hotel5-card"
+                      class="flex h-full min-h-[44px] cursor-pointer flex-col items-center gap-1 rounded-card border-2 border-cream bg-cream px-2 py-4 text-center transition duration-200 hover:border-brand/40 peer-checked:border-brand peer-checked:bg-white peer-checked:shadow-card peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus dark:peer-checked:bg-night-800"
+                    >
+                      <i class="fa-solid fa-gem text-2xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                      <span id="calc-stay-hotel5-name" class="font-heading text-sm font-semibold">Готель 5★</span>
+                      <span id="calc-stay-hotel5-desc" class="text-xs text-ink-muted">номер на 2 особи</span>
+                      <span id="calc-stay-hotel5-price" class="text-xs font-semibold text-brand-strong dark:text-brand-light">≈ — / ніч</span>
+                    </span>
+                    <i class="fa-solid fa-circle-check absolute right-2 top-2 hidden text-brand peer-checked:block dark:text-brand-light" aria-hidden="true"></i>
+                  </label>
+
+                  <label id="calc-stay-apartment-label" for="calc-stay-apartment" class="relative block">
+                    <input id="calc-stay-apartment" type="radio" name="stay" value="apartment" class="peer sr-only" />
+                    <span
+                      id="calc-stay-apartment-card"
+                      class="flex h-full min-h-[44px] cursor-pointer flex-col items-center gap-1 rounded-card border-2 border-cream bg-cream px-2 py-4 text-center transition duration-200 hover:border-brand/40 peer-checked:border-brand peer-checked:bg-white peer-checked:shadow-card peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus dark:peer-checked:bg-night-800"
+                    >
+                      <i class="fa-solid fa-house text-2xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                      <span id="calc-stay-apartment-name" class="font-heading text-sm font-semibold">Апартаменти</span>
+                      <span id="calc-stay-apartment-desc" class="text-xs text-ink-muted">до 4 осіб</span>
+                      <span id="calc-stay-apartment-price" class="text-xs font-semibold text-brand-strong dark:text-brand-light">≈ — / ніч</span>
+                    </span>
+                    <i class="fa-solid fa-circle-check absolute right-2 top-2 hidden text-brand peer-checked:block dark:text-brand-light" aria-hidden="true"></i>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- ⑥ Додаткові послуги (checkbox — можна обрати кілька).
+                   data-calc-section: багаж і трансфер — лише з квитками,
+                   страховка й сніданки — лише з житлом (потрібні ночі). -->
+              <fieldset id="calc-extras-group" class="min-w-0">
+                <legend
+                  id="calc-extras-legend"
+                  class="mb-3 flex items-center gap-3 font-heading text-lg font-bold"
+                >
+                  <span
+                    id="calc-extras-step"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong dark:text-brand-light"
+                    aria-hidden="true"
+                    >6</span
+                  >
+                  Додаткові послуги
+                </legend>
+                <div id="calc-extras-options" class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <label
+                    id="calc-extra-insurance-label"
+                    for="calc-extra-insurance"
+                    data-calc-section="stay"
+                    class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-card border-2 border-cream bg-cream px-4 py-3 transition duration-200 hover:border-brand/40 has-[:checked]:border-brand has-[:checked]:bg-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus dark:has-[:checked]:bg-night-800"
+                  >
+                    <input id="calc-extra-insurance" type="checkbox" name="extras" value="insurance" class="h-5 w-5 shrink-0 cursor-pointer accent-brand focus:outline-none" />
+                    <i class="fa-solid fa-shield-heart w-6 text-center text-xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                    <span id="calc-extra-insurance-text" class="flex min-w-0 flex-col">
+                      <span id="calc-extra-insurance-name" class="font-heading text-sm font-semibold">Медична страховка</span>
+                      <span id="calc-extra-insurance-price" class="text-xs text-ink-muted">—</span>
+                    </span>
+                  </label>
+
+                  <label
+                    id="calc-extra-baggage-label"
+                    for="calc-extra-baggage"
+                    data-calc-section="tickets"
+                    class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-card border-2 border-cream bg-cream px-4 py-3 transition duration-200 hover:border-brand/40 has-[:checked]:border-brand has-[:checked]:bg-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus dark:has-[:checked]:bg-night-800"
+                  >
+                    <input id="calc-extra-baggage" type="checkbox" name="extras" value="baggage" class="h-5 w-5 shrink-0 cursor-pointer accent-brand focus:outline-none" />
+                    <i class="fa-solid fa-suitcase w-6 text-center text-xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                    <span id="calc-extra-baggage-text" class="flex min-w-0 flex-col">
+                      <span id="calc-extra-baggage-name" class="font-heading text-sm font-semibold">Багаж 20 кг</span>
+                      <span id="calc-extra-baggage-price" class="text-xs text-ink-muted">—</span>
+                    </span>
+                  </label>
+
+                  <label
+                    id="calc-extra-breakfast-label"
+                    for="calc-extra-breakfast"
+                    data-calc-section="stay"
+                    class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-card border-2 border-cream bg-cream px-4 py-3 transition duration-200 hover:border-brand/40 has-[:checked]:border-brand has-[:checked]:bg-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus dark:has-[:checked]:bg-night-800"
+                  >
+                    <input id="calc-extra-breakfast" type="checkbox" name="extras" value="breakfast" class="h-5 w-5 shrink-0 cursor-pointer accent-brand focus:outline-none" />
+                    <i class="fa-solid fa-mug-hot w-6 text-center text-xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                    <span id="calc-extra-breakfast-text" class="flex min-w-0 flex-col">
+                      <span id="calc-extra-breakfast-name" class="font-heading text-sm font-semibold">Сніданки</span>
+                      <span id="calc-extra-breakfast-price" class="text-xs text-ink-muted">—</span>
+                    </span>
+                  </label>
+
+                  <label
+                    id="calc-extra-transfer-label"
+                    for="calc-extra-transfer"
+                    data-calc-section="tickets"
+                    class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-card border-2 border-cream bg-cream px-4 py-3 transition duration-200 hover:border-brand/40 has-[:checked]:border-brand has-[:checked]:bg-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus dark:has-[:checked]:bg-night-800"
+                  >
+                    <input id="calc-extra-transfer" type="checkbox" name="extras" value="transfer" class="h-5 w-5 shrink-0 cursor-pointer accent-brand focus:outline-none" />
+                    <i class="fa-solid fa-taxi w-6 text-center text-xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                    <span id="calc-extra-transfer-text" class="flex min-w-0 flex-col">
+                      <span id="calc-extra-transfer-name" class="font-heading text-sm font-semibold">Трансфер</span>
+                      <span id="calc-extra-transfer-price" class="text-xs text-ink-muted">—</span>
+                    </span>
+                  </label>
+                </div>
+                <p id="calc-extras-hint" class="mt-2 text-xs text-ink-muted">
+                  Можна обрати кілька послуг — вартість одразу додасться до
+                  підсумку.
+                </p>
+              </fieldset>
+
+              <!-- ⑦ Бюджет і валюта -->
+              <fieldset id="calc-budget-group" class="min-w-0">
+                <legend
+                  id="calc-budget-legend"
+                  class="mb-3 flex items-center gap-3 font-heading text-lg font-bold"
+                >
+                  <span
+                    id="calc-budget-step"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-muted text-sm text-brand-strong dark:text-brand-light"
+                    aria-hidden="true"
+                    >7</span
+                  >
+                  Бюджет
+                </legend>
+                <div id="calc-budget-row" class="grid grid-cols-1 items-start gap-3 min-[400px]:grid-cols-[minmax(0,1fr)_auto]">
+                  <!-- Сума + повідомлення одразу під нею -->
+                  <div id="calc-budget-wrap" class="min-w-0">
+                  <label
+                    id="calc-budget-label"
+                    for="calc-budget"
+                    class="flex cursor-text items-center gap-3 rounded-card border-2 border-transparent bg-cream px-3.5 py-2.5 transition-colors duration-200 focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-focus has-[[aria-invalid=true]]:border-danger has-[[aria-invalid=true]]:bg-danger/5 has-[[aria-invalid=true]]:focus-within:outline-danger"
+                  >
+                    <i class="fa-solid fa-wallet text-xl text-brand dark:text-brand-light" aria-hidden="true"></i>
+                    <span id="calc-budget-field" class="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span id="calc-budget-caption" class="text-xs font-medium text-ink-muted"
+                        >Сума, на яку розраховуєте</span
+                      >
+                      <input
+                        id="calc-budget"
+                        type="number"
+                        name="budget"
+                        inputmode="decimal"
+                        min="0"
+                        max="10000000"
+                        step="any"
+                        placeholder="Необов'язково"
+                        aria-describedby="calc-budget-hint"
+                        class="w-full border-0 bg-transparent p-0 text-sm placeholder:text-ink-muted focus:outline-none aria-[invalid=true]:text-danger [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                      />
+                    </span>
+                  </label>
+                  <p id="calc-budget-hint" aria-live="polite" class="mt-1.5 flex hidden items-start gap-1.5 px-1 text-xs text-ink-muted">
+                    <i id="calc-budget-hint-icon" data-msg-icon class="fa-solid mt-0.5 hidden shrink-0" aria-hidden="true"></i>
+                    <span id="calc-budget-hint-text" data-msg-text></span>
+                  </p>
+                  </div>
+                  <label
+                    id="calc-currency-label"
+                    for="calc-currency"
+                    class="flex flex-col justify-center gap-0.5 rounded-card border-2 border-transparent bg-cream px-3.5 py-2.5 focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-focus"
+                  >
+                    <span id="calc-currency-caption" class="text-xs font-medium text-ink-muted">Валюта</span>
+                    <select
+                      id="calc-currency"
+                      name="currency"
+                      class="cursor-pointer border-0 bg-transparent p-0 font-heading text-sm font-semibold focus:outline-none"
+                    >
+                      <option id="calc-currency-uah" value="UAH" selected>₴ UAH</option>
+                      <option id="calc-currency-usd" value="USD">$ USD</option>
+                      <option id="calc-currency-eur" value="EUR">€ EUR</option>
+                      <option id="calc-currency-gbp" value="GBP">£ GBP</option>
+                    </select>
+                  </label>
+                </div>
+                <p id="calc-currency-note" class="mt-2 px-1 text-xs text-ink-muted">
+                  У вибраній валюті буде показано весь розрахунок.
+                </p>
+              </fieldset>
+            </form>
+
+            <!-- ========== МОБІЛЬНА ПАНЕЛЬ ПІДСУМКУ ==========
+                 sticky bottom-3 + стоїть між формою і підсумком: поки
+                 користувач гортає форму, панель «прилипає» до низу екрана,
+                 а дійшовши до повного підсумку — стає на своє місце. -->
+            <div
+              id="calc-mobile-bar"
+              class="sticky bottom-3 z-30 flex items-center justify-between gap-3 rounded-full bg-brand-strong py-2 pl-5 pr-2 text-white shadow-floating lg:hidden"
+            >
+              <p id="calc-mobile-bar-text" class="flex min-w-0 flex-col leading-tight">
+                <span id="calc-mobile-bar-caption" class="text-xs text-white/85">Разом за поїздку</span>
+                <span id="calc-mobile-bar-total" class="truncate font-heading text-lg font-bold">—</span>
+              </p>
+              <a
+                id="calc-mobile-bar-link"
+                href="#calc-summary"
+                class="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-white px-4 font-heading text-sm font-semibold text-brand-strong focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white dark:bg-night-800 dark:text-brand-light"
+              >
+                Деталі
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <!-- ========== ПІДСУМОК ========== -->
+            <aside
+              id="calc-summary"
+              aria-labelledby="calc-summary-title"
+              class="scroll-mt-24 rounded-panel bg-white p-5 shadow-card sm:p-8 lg:sticky lg:top-24 dark:bg-night-800"
+            >
+              <h3
+                id="calc-summary-title"
+                class="font-heading text-xl font-bold"
+              >
+                Ваша подорож
+              </h3>
+
+              <!-- Короткі параметри поїздки -->
+              <ul id="calc-trip-meta" class="mt-3 flex flex-wrap gap-2 text-sm text-ink-muted">
+                <li id="calc-meta-destination" class="inline-flex items-center gap-1.5 rounded-full bg-cream px-3 py-1">
+                  <i class="fa-solid fa-location-dot text-brand dark:text-brand-light" aria-hidden="true"></i>
+                  <span id="calc-meta-destination-value">Оберіть напрямок</span>
+                </li>
+                <li id="calc-meta-people" class="inline-flex items-center gap-1.5 rounded-full bg-cream px-3 py-1">
+                  <i class="fa-solid fa-user-group text-brand dark:text-brand-light" aria-hidden="true"></i>
+                  <span id="calc-meta-people-value">1 особа</span>
+                </li>
+                <li id="calc-meta-nights" data-calc-section="stay" class="inline-flex items-center gap-1.5 rounded-full bg-cream px-3 py-1">
+                  <i class="fa-solid fa-moon text-brand dark:text-brand-light" aria-hidden="true"></i>
+                  <span id="calc-meta-nights-value">3 ночі</span>
+                </li>
+              </ul>
+
+              <!-- Розбивка вартості -->
+              <dl id="calc-breakdown" class="mt-6 space-y-3 border-t border-cream-muted pt-5">
+                <div id="calc-row-tickets" data-calc-section="tickets" class="flex items-baseline justify-between gap-4">
+                  <dt id="calc-row-tickets-label" class="flex items-center gap-2 text-ink-muted">
+                    <i class="fa-solid fa-ticket text-brand dark:text-brand-light" aria-hidden="true"></i>
+                    Квитки
+                  </dt>
+                  <dd id="calc-row-tickets-value" class="font-semibold">—</dd>
+                </div>
+                <div id="calc-row-stay" data-calc-section="stay" class="flex items-baseline justify-between gap-4">
+                  <dt id="calc-row-stay-label" class="flex items-center gap-2 text-ink-muted">
+                    <i class="fa-solid fa-bed text-brand dark:text-brand-light" aria-hidden="true"></i>
+                    Житло
+                  </dt>
+                  <dd id="calc-row-stay-value" class="font-semibold">—</dd>
+                </div>
+                <!-- Показується, лише коли обрано хоча б одну додаткову послугу -->
+                <div id="calc-row-extras" class="flex hidden items-baseline justify-between gap-4">
+                  <dt id="calc-row-extras-label" class="flex items-center gap-2 text-ink-muted">
+                    <i class="fa-solid fa-circle-plus text-brand dark:text-brand-light" aria-hidden="true"></i>
+                    Додатково
+                  </dt>
+                  <dd id="calc-row-extras-value" class="font-semibold">—</dd>
+                </div>
+              </dl>
+
+              <!-- Підсумкова сума -->
+              <div
+                id="calc-total-box"
+                class="mt-5 flex items-baseline justify-between gap-4 border-t border-cream-muted pt-5"
+              >
+                <span id="calc-total-label" class="font-heading text-lg font-bold">Разом</span>
+                <output
+                  id="calc-total"
+                  form="calc-form"
+                  for="calc-destination calc-people calc-nights calc-currency"
+                  class="font-heading text-3xl font-extrabold text-brand-strong dark:text-brand-light"
+                  >—</output
+                >
+              </div>
+
+              <!-- Порівняння з бюджетом (показується, коли бюджет введено) -->
+              <div id="calc-budget-box" class="mt-5 rounded-card bg-cream p-4">
+                <!-- Мінімальна сума: найдешевший транспорт + найдешевше житло -->
+                <p id="calc-min-line" class="flex items-baseline justify-between gap-4 text-sm">
+                  <span id="calc-min-line-label" class="text-ink-muted">Мінімальний бюджет</span>
+                  <span id="calc-min-line-value" class="font-semibold">—</span>
+                </p>
+                <p id="calc-min-detail" class="mt-1 text-xs text-ink-muted empty:hidden"></p>
+                <p id="calc-budget-line" class="mt-3 flex items-baseline justify-between gap-4 border-t border-white pt-3 text-sm dark:border-night-700">
+                  <span id="calc-budget-line-label" class="text-ink-muted">Ваш бюджет</span>
+                  <span id="calc-budget-line-value" class="font-semibold">не вказано</span>
+                </p>
+                <div
+                  id="calc-budget-track"
+                  class="mt-3 h-2.5 overflow-hidden rounded-full bg-white dark:bg-night-800"
+                  aria-hidden="true"
+                >
+                  <div id="calc-budget-fill" class="h-full w-0 rounded-full bg-success transition-[width] duration-300"></div>
+                </div>
+                <p
+                  id="calc-budget-status"
+                  class="mt-3 text-sm font-semibold"
+                >
+                  Вкажіть бюджет, щоб перевірити, чи вкладаєтесь.
+                </p>
+              </div>
+
+              <!-- Одна «жива» зона для екранних читачів: підсумок озвучується
+                   з паузою після введення, а не на кожну клавішу (widget.js → announce) -->
+              <p id="calc-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
+              <!-- Примітки: джерело курсу та орієнтовність цін -->
+              <p id="calc-note" class="mt-5 text-xs leading-relaxed text-ink-muted">
+                <span id="calc-rate-note">Курс НБУ на <time id="calc-rate-date" datetime="">—</time>.</span>
+                <span id="calc-price-note">Ціни орієнтовні (середні за останні місяці); точну суму менеджер назве після перевірки наявності місць.</span>
+              </p>
+
+              <!-- Крок 2: бронювання з менеджером (assets/js/calculator/booking.js) -->
+              <div id="calc-actions" class="mt-6 space-y-3 border-t border-cream-muted pt-5">
+                <button
+                  id="calc-book"
+                  type="button"
+                  aria-disabled="true"
+                  aria-describedby="calc-book-hint"
+                  class="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-brand px-6 font-heading text-base font-semibold text-white shadow-card transition duration-200 hover:-translate-y-px hover:bg-brand-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:translate-y-0 aria-disabled:hover:bg-brand"
+                >
+                  <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+                  Забронювати подорож
+                </button>
+                <p id="calc-book-hint" class="text-center text-xs text-ink-muted">
+                  Оберіть напрямок, щоб залишити заявку. Це безкоштовно: менеджер передзвонить
+                  і забронює все за вас, оплата — лише після підтвердження.
+                </p>
+                <div class="grid grid-cols-2 gap-3">
+                  <button
+                    id="calc-share"
+                    type="button"
+                    aria-disabled="true"
+                    class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-2 border-brand px-3 font-heading text-sm font-semibold text-brand transition duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent aria-disabled:hover:text-brand dark:text-brand-light dark:aria-disabled:hover:text-brand-light"
+                  >
+                    <i class="fa-solid fa-link" aria-hidden="true"></i>
+                    Поділитися
+                  </button>
+                  <button
+                    id="calc-reset"
+                    type="reset"
+                    form="calc-form"
+                    class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-2 border-cream-muted px-3 font-heading text-sm font-semibold text-ink-muted transition duration-200 hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus dark:hover:text-brand-light"
+                  >
+                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    Скинути
+                  </button>
+                </div>
+                <p id="calc-share-status" class="min-h-[1.25rem] text-center text-xs font-medium text-success" aria-live="polite"></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== МОЇ ЗАЯВКИ (localStorage, booking.js) ===================== -->
+      <section id="my-bookings" aria-labelledby="my-bookings-title" class="hidden pt-16 md:pt-20">
+        <div class="mx-auto max-w-container px-4 sm:px-6">
+          <h2 id="my-bookings-title" tabindex="-1" class="flex items-center gap-3 font-heading text-2xl font-bold focus:outline-none sm:text-3xl">
+            Мої заявки
+            <span class="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-full bg-brand px-2 text-sm text-white" aria-label="активних заявок">
+              <span id="my-bookings-count">0</span>
+            </span>
+          </h2>
+          <p class="mt-2 text-ink-muted">
+            Заявки зберігаються лише в цьому браузері. Скасувати заявку можна, доки менеджер не передзвонив.
+          </p>
+          <ul id="my-bookings-list" class="mt-6 space-y-4"></ul>
+        </div>
+      </section>
+
+      <!-- ===================== ЯК ПРОХОДИТЬ БРОНЮВАННЯ ===================== -->
+      <section aria-labelledby="booking-steps-title" class="py-16 md:py-24">
+        <div class="mx-auto max-w-container px-4 sm:px-6">
+          <h2 id="booking-steps-title" class="text-center font-heading text-2xl font-bold sm:text-3xl">
+            Що відбувається після розрахунку
+          </h2>
+          <p class="mx-auto mt-3 max-w-2xl text-center text-ink-muted md:text-lg">
+            Калькулятор показує орієнтовну суму. Бронюємо ми — щоб ви не шукали квитки й житло на десятку сайтів.
+          </p>
+          <ol class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:mt-12">
+            <li class="relative rounded-panel bg-white p-6 shadow-card md:p-8 dark:bg-night-800">
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand font-heading text-lg font-bold text-white" aria-hidden="true">1</span>
+              <h3 class="mt-4 font-heading text-xl font-bold">Ви залишаєте заявку</h3>
+              <p class="mt-2 text-ink-muted">
+                Натисніть «Забронювати подорож», вкажіть ім'я, телефон, email і бажану дату виїзду.
+                Розрахунок додасться до заявки автоматично.
+              </p>
+            </li>
+            <li class="relative rounded-panel bg-white p-6 shadow-card md:p-8 dark:bg-night-800">
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand font-heading text-lg font-bold text-white" aria-hidden="true">2</span>
+              <h3 class="mt-4 font-heading text-xl font-bold">Менеджер передзвонює</h3>
+              <p class="mt-2 text-ink-muted">
+                Протягом 2 робочих годин (Пн–Пт 9:00–19:00, Сб 10:00–16:00). Уточнюємо дати, побажання
+                до житла й документи (для Великої Британії потрібна віза).
+              </p>
+            </li>
+            <li class="relative rounded-panel bg-white p-6 shadow-card md:p-8 dark:bg-night-800">
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand font-heading text-lg font-bold text-white" aria-hidden="true">3</span>
+              <h3 class="mt-4 font-heading text-xl font-bold">Бронюємо й надсилаємо квитки</h3>
+              <p class="mt-2 text-ink-muted">
+                Перевіряємо наявність місць, називаємо точну ціну і бронюємо після вашого підтвердження.
+                Квитки й ваучер на житло надсилаємо на email.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== МОДАЛЬНЕ ВІКНО БРОНЮВАННЯ =====================
+         Нативний <dialog> + showModal(): фокус усередині вікна, Esc закриває,
+         решта сторінки недоступна. Логіка — assets/js/calculator/booking.js -->
+    <dialog
+      id="booking-dialog"
+      aria-labelledby="booking-title"
+      class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-panel bg-white p-0 text-ink shadow-floating dark:bg-night-800"
+    >
+      <!-- Форма заявки -->
+      <div id="booking-form-view" class="p-5 sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="font-heading text-sm font-semibold uppercase tracking-wider text-brand dark:text-brand-light">Крок 2 з 2 — бронювання</p>
+            <h2 id="booking-title" class="mt-1 font-heading text-2xl font-bold">Заявка на подорож</h2>
+          </div>
+          <button
+            type="button"
+            data-dialog-close
+            aria-label="Закрити вікно"
+            class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-cream hover:text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus"
+          >
+            <i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Підсумок поїздки з калькулятора -->
+        <div class="mt-5 rounded-card bg-cream p-4 text-sm">
+          <dl id="booking-summary" class="divide-y divide-cream-muted"></dl>
+          <p class="mt-2 flex items-baseline justify-between gap-4 border-t border-cream-muted pt-3">
+            <span class="font-heading font-bold">Орієнтовно</span>
+            <span id="booking-total" class="font-heading text-xl font-extrabold text-brand-strong dark:text-brand-light">—</span>
+          </p>
+        </div>
+
+        <form id="booking-form" novalidate class="mt-6 space-y-4">
+          <p class="text-sm text-ink-muted">Поля з <span class="text-danger" aria-hidden="true">*</span><span class="sr-only">зірочкою</span> обов'язкові.</p>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="booking-name" class="mb-1.5 block text-sm font-medium">Ім'я <span class="text-danger" aria-hidden="true">*</span></label>
+              <input id="booking-name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="50" required aria-describedby="booking-name-error"
+                class="block min-h-[48px] w-full rounded-card border-2 border-cream-muted bg-cream px-4 py-2.5 text-base placeholder:text-ink-muted focus:border-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger/5 data-[state=success]:border-success" />
+              <p id="booking-name-error" class="mt-1 min-h-[1.25rem] text-sm text-danger" aria-live="polite"></p>
+            </div>
+            <div>
+              <label for="booking-phone" class="mb-1.5 block text-sm font-medium">Телефон <span class="text-danger" aria-hidden="true">*</span></label>
+              <input id="booking-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="19" placeholder="+380 (50) 123-45-67" required aria-describedby="booking-phone-error"
+                class="block min-h-[48px] w-full rounded-card border-2 border-cream-muted bg-cream px-4 py-2.5 text-base tabular-nums placeholder:text-ink-muted focus:border-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger/5 data-[state=success]:border-success" />
+              <p id="booking-phone-error" class="mt-1 min-h-[1.25rem] text-sm text-danger" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="booking-email" class="mb-1.5 block text-sm font-medium">Email <span class="text-danger" aria-hidden="true">*</span></label>
+              <input id="booking-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="name@gmail.com" required aria-describedby="booking-email-hint booking-email-error"
+                class="block min-h-[48px] w-full rounded-card border-2 border-cream-muted bg-cream px-4 py-2.5 text-base placeholder:text-ink-muted focus:border-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger/5 data-[state=success]:border-success" />
+              <p id="booking-email-hint" class="mt-1 text-xs text-ink-muted">Сюди надішлемо квитки та ваучер на житло.</p>
+              <p id="booking-email-error" class="min-h-[1.25rem] text-sm text-danger" aria-live="polite"></p>
+            </div>
+            <div>
+              <label for="booking-date" class="mb-1.5 block text-sm font-medium">Бажана дата виїзду <span class="text-danger" aria-hidden="true">*</span></label>
+              <input id="booking-date" name="date" type="date" required aria-describedby="booking-date-hint booking-date-error"
+                class="block min-h-[48px] w-full rounded-card border-2 border-cream-muted bg-cream px-4 py-2.5 text-base focus:border-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger/5 data-[state=success]:border-success" />
+              <p id="booking-date-hint" class="mt-1 text-xs text-ink-muted">Не раніше ніж за 3 дні — стільки потрібно на бронювання.</p>
+              <p id="booking-date-error" class="min-h-[1.25rem] text-sm text-danger" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend class="mb-2 text-sm font-medium">Як із вами зв'язатися</legend>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-cream-muted px-3 text-sm font-semibold has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus">
+                <input type="radio" name="contact" value="call" class="sr-only" checked />
+                <i class="fa-solid fa-phone" aria-hidden="true"></i> Дзвінок
+              </label>
+              <label class="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-cream-muted px-3 text-sm font-semibold has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus">
+                <input type="radio" name="contact" value="viber" class="sr-only" />
+                <i class="fa-brands fa-viber" aria-hidden="true"></i> Viber
+              </label>
+              <label class="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-cream-muted px-3 text-sm font-semibold has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus">
+                <input type="radio" name="contact" value="telegram" class="sr-only" />
+                <i class="fa-brands fa-telegram" aria-hidden="true"></i> Telegram
+              </label>
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="booking-comment" class="mb-1.5 block text-sm font-medium">Побажання <span class="font-normal text-ink-muted">(необов'язково)</span></label>
+            <textarea id="booking-comment" name="comment" rows="3" maxlength="500" placeholder="Наприклад: житло біля центру, їдемо з дитиною 5 років" aria-describedby="booking-comment-error"
+              class="block w-full resize-y rounded-card border-2 border-cream-muted bg-cream px-4 py-2.5 text-base placeholder:text-ink-muted focus:border-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 aria-[invalid=true]:border-danger"></textarea>
+            <p id="booking-comment-error" class="mt-1 min-h-[1.25rem] text-sm text-danger" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <div class="flex items-start gap-3">
+              <input id="booking-consent" name="consent" type="checkbox" required aria-describedby="booking-consent-error"
+                class="mt-0.5 h-6 w-6 shrink-0 cursor-pointer accent-brand aria-[invalid=true]:outline aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-danger" />
+              <label for="booking-consent" class="cursor-pointer text-sm leading-6 text-ink-muted">
+                Погоджуюсь на обробку контактних даних для зв'язку щодо заявки
+                (<a href="privacy.html" target="_blank" rel="noopener" class="font-medium text-brand underline underline-offset-2 hover:text-brand-hover dark:text-brand-light">політика конфіденційності</a>)
+                <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+            </div>
+            <p id="booking-consent-error" class="mt-1 min-h-[1.25rem] text-sm text-danger" aria-live="polite"></p>
+          </div>
+
+          <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+            <button type="button" data-dialog-close class="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-cream-muted px-6 font-heading text-sm font-semibold text-ink-muted hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus dark:hover:text-brand-light">
+              Повернутися до розрахунку
+            </button>
+            <button type="submit" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-brand px-7 font-heading text-sm font-semibold text-white hover:bg-brand-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              Надіслати заявку
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Заявку прийнято -->
+      <div id="booking-success" class="hidden p-6 text-center sm:p-10">
+        <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success/15 text-3xl text-success" aria-hidden="true">
+          <i class="fa-solid fa-check"></i>
+        </span>
+        <h2 id="booking-success-title" tabindex="-1" class="mt-4 font-heading text-2xl font-bold focus:outline-none">Заявку прийнято!</h2>
+        <p class="mt-2 text-ink-muted">Номер заявки</p>
+        <p id="booking-number" class="mt-1 font-heading text-2xl font-extrabold tracking-wider text-brand-strong dark:text-brand-light">—</p>
+        <p id="booking-success-text" class="mx-auto mt-4 max-w-md text-ink"></p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <button type="button" data-goto-bookings class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-brand px-6 font-heading text-sm font-semibold text-brand hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus dark:text-brand-light">
+            <i class="fa-solid fa-list-check" aria-hidden="true"></i> Мої заявки
+          </button>
+          <button type="button" data-dialog-close class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-brand px-7 font-heading text-sm font-semibold text-white hover:bg-brand-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-focus">
+            Готово
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- @partial footer -->
+    <footer class="bg-brand-strong text-white/85 dark:bg-night-900 dark:ring-1 dark:ring-night-700">
+      <h2 class="sr-only">Інформація про сайт</h2>
+      <div
+        class="mx-auto grid max-w-container grid-cols-1 gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8 lg:py-16"
+      >
+        <!-- 1. Логотип та опис -->
+        <div>
+          <a
+            href="index.html"
+            class="inline-flex items-center gap-2.5 rounded-lg font-heading text-lg font-bold text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <img
+              src="assets/images/logo.webp"
+              alt=""
+              width="30"
+              height="30"
+              loading="lazy"
+              class="h-[30px] w-[30px] object-contain brightness-0 invert"
+            />
+            <span>Travel for people</span>
+          </a>
+          <p class="mt-3 max-w-xs text-sm text-white/85">
+            Плануємо подорожі з України під ваш бюджет: рахуємо дорогу й житло, а менеджер бронює все за вас.
+          </p>
+          <ul class="mt-5 flex gap-3">
+            <li>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram (відкривається в новій вкладці)"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-lg text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-brand-strong focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
+                ><i class="fa-brands fa-instagram" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook (відкривається в новій вкладці)"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-lg text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-brand-strong focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
+                ><i class="fa-brands fa-facebook-f" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://t.me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Telegram (відкривається в новій вкладці)"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-lg text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-brand-strong focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
+                ><i class="fa-brands fa-telegram" aria-hidden="true"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 2. Сторінки -->
+        <nav aria-labelledby="footer-nav-title">
+          <h3 id="footer-nav-title" class="mb-4 font-heading text-base font-bold text-white">Сторінки</h3>
+          <ul class="flex flex-col gap-1 text-white/85">
+            <li><a href="index.html" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Головна</a></li>
+            <li><a href="tours.html" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Напрямки</a></li>
+            <li><a href="calculator.html" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Калькулятор подорожі</a></li>
+            <li><a href="about.html" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Про нас</a></li>
+            <li><a href="contacts.html" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <!-- 3. Корисне -->
+        <nav aria-labelledby="footer-useful-title">
+          <h3 id="footer-useful-title" class="mb-4 font-heading text-base font-bold text-white">Корисне</h3>
+          <ul class="flex flex-col gap-1 text-white/85">
+            <li><a href="calculator.html?mode=tickets" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Розрахунок квитків</a></li>
+            <li><a href="calculator.html?mode=stay" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Розрахунок житла</a></li>
+            <li><a href="about.html#faq" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Часті запитання</a></li>
+            <li><a href="privacy.html" class="inline-block rounded py-3 text-sm transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">Політика конфіденційності</a></li>
+          </ul>
+        </nav>
+
+        <!-- 4. Контакти -->
+        <div>
+          <h3 class="mb-4 font-heading text-base font-bold text-white">Контакти</h3>
+          <address class="not-italic">
+            <ul class="flex flex-col gap-1 text-sm text-white/85">
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-phone w-4" aria-hidden="true"></i>
+                <a href="tel:+380501234567" class="inline-block rounded py-3 transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">+38&nbsp;(050)&nbsp;123&nbsp;45&nbsp;67</a>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-envelope w-4" aria-hidden="true"></i>
+                <a href="mailto:hello@travelforpeople.com" class="inline-block break-all rounded py-3 transition-colors duration-200 hover:text-white hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-white md:py-1.5">hello@travelforpeople.com</a>
+              </li>
+              <li class="flex items-center gap-2 py-1.5">
+                <i class="fa-solid fa-location-dot w-4" aria-hidden="true"></i>
+                Львів, вул. Городоцька, 15
+              </li>
+              <li class="flex items-start gap-2 py-1.5">
+                <i class="fa-regular fa-clock mt-1 w-4" aria-hidden="true"></i>
+                <span>Пн–Пт 9:00–19:00<br />Сб 10:00–16:00</span>
+              </li>
+            </ul>
+          </address>
+        </div>
+      </div>
+
+      <div class="border-t border-white/15">
+        <div class="mx-auto flex max-w-container flex-col gap-2 px-4 py-6 text-sm text-white/85 sm:flex-row sm:justify-between sm:px-6">
+          <p>© <span data-year>2026</span> Travel for people. Ціни на сайті орієнтовні.</p>
+          <p>Навчальний проєкт: HTML5, Tailwind CSS, JavaScript.</p>
+        </div>
+      </div>
+    </footer>
+    <!-- @end footer -->
+
+    <!-- Скрипти: defer виконує їх по черзі після розбору HTML -->
+    <script src="assets/js/theme.js" defer></script>
+    <script src="assets/js/site.js" defer></script>
+    <script src="assets/js/validation-rules.js" defer></script>
+    <script src="assets/js/calculator/data.js" defer></script>
+    <script src="assets/js/calculator/core.js" defer></script>
+    <script src="assets/js/calculator/shared.js" defer></script>
+    <script src="assets/js/calculator/widget.js" defer></script>
+    <script src="assets/js/calculator/booking.js" defer></script>
+  </body>
+</html>

@@ -12,7 +12,8 @@
   const TRANSPORTS = ["plane", "train", "bus", "car", "ferry"];
   const STAYS = ["hostel", "hotel3", "hotel5", "apartment"];
   const CURRENCIES = ["UAH", "USD", "EUR", "GBP"];
-  const DEFAULTS = { mode: "full", transport: "plane", stay: "hotel3", currency: "UAH" };
+  // За замовчуванням — потяг: найпоширеніший спосіб виїхати з України за кордон
+  const DEFAULTS = { mode: "full", transport: "train", stay: "hotel3", currency: "UAH" };
 
   const CAR_SEATS = 4; // одна машина — до 4 осіб
   // Скільки людей вміщує одна одиниця житла (ліжко / номер / помешкання)
@@ -109,6 +110,8 @@
     return index;
   }
 
+  // Кеш прив'язаний до самого довідника: після завантаження data.json
+  // з'являється новий об'єкт DESTINATIONS — і індекс перебудовується
   const aliasCache = new WeakMap();
   function resolveDestination(raw, data, maxLength = 80) {
     const text = normalizeText(raw);
@@ -117,8 +120,9 @@
     // Хоча б одна літера: «123» чи «!!!» — не назва міста
     if (!/\p{L}/u.test(text)) return { status: "invalid", code: "letters" };
 
-    if (!aliasCache.has(data)) aliasCache.set(data, buildAliasIndex(data.DESTINATIONS));
-    const index = aliasCache.get(data);
+    const destinations = data.DESTINATIONS || {};
+    if (!aliasCache.has(destinations)) aliasCache.set(destinations, buildAliasIndex(destinations));
+    const index = aliasCache.get(destinations);
     // Спершу весь рядок («Прага, Чехія»), потім частини через кому —
     // по черзі, тож місто (перша частина) має пріоритет над країною
     const candidates = [text, ...text.split(/[,;/]/).map((part) => part.trim())];
@@ -126,10 +130,71 @@
       const key = candidate && index.get(candidate);
       if (key) {
         const dest = data.DESTINATIONS[key];
-        return { status: "known", key, label: dest.name, prices: dest.prices };
+        return { status: "known", key, label: dest.name, prices: dest.prices, hub: dest.hub || null };
       }
     }
-    return { status: "unknown", label: String(raw).replace(/\s+/g, " ").trim(), prices: data.DEFAULT_PRICES };
+    return { status: "unknown", label: String(raw).replace(/\s+/g, " ").trim(), prices: data.DEFAULT_PRICES, hub: null };
+  }
+
+  /* ---------- Дані з data.json ---------- */
+
+  // Ціна валідна або null («цей транспорт не ходить»)
+  const priceOrNull = (value) => (isValidPrice(value) ? value : null);
+
+  // Ціни напрямку з JSON → формат калькулятора.
+  // «Переліт через Польщу» (plane) = дорога до аеропорту в Польщі + сам переліт:
+  // з України прямих рейсів немає, тож окремо літак рахувати не можна.
+  function buildPrices(raw, groundToHub) {
+    const t = (raw && raw.transport) || {};
+    const s = (raw && raw.stay) || {};
+    const flight = priceOrNull(t.flight);
+    return {
+      transport: {
+        plane: flight === null ? null : flight + groundToHub,
+        train: priceOrNull(t.train),
+        bus: priceOrNull(t.bus),
+        car: priceOrNull(t.car),
+        ferry: priceOrNull(t.ferry),
+      },
+      stay: {
+        hostel: priceOrNull(s.hostel),
+        hotel3: priceOrNull(s.hotel3),
+        hotel5: priceOrNull(s.hotel5),
+        apartment: priceOrNull(s.apartment),
+      },
+    };
+  }
+
+  // Перевіряє й перетворює вміст data.json. Кидає помилку, якщо файл зіпсований.
+  // Повертає { DESTINATIONS, DEFAULT_PRICES, GROUND_TO_HUB, PRICES_UPDATED, list }
+  function normalizeSiteData(json) {
+    if (!json || !Array.isArray(json.destinations)) throw new Error("data.json: немає списку destinations");
+    const ground = json.groundToHub || {};
+    const groundPrice = isValidPrice(ground.price) ? ground.price : 0;
+    const destinations = {};
+    const list = [];
+    for (const item of json.destinations) {
+      if (!item || typeof item.id !== "string" || !item.city) continue;
+      const entry = {
+        key: item.id,
+        name: item.country ? `${item.city}, ${item.country}` : item.city,
+        city: item.city,
+        country: item.country || "",
+        aliases: Array.isArray(item.aliases) ? item.aliases : [],
+        hub: item.hub || null,
+        prices: buildPrices(item.prices, groundPrice),
+      };
+      destinations[item.id] = entry;
+      list.push({ ...item, name: entry.name, calcPrices: entry.prices });
+    }
+    if (!list.length) throw new Error("data.json: жодного коректного напрямку");
+    return {
+      DESTINATIONS: destinations,
+      DEFAULT_PRICES: buildPrices(json.defaultPrices, groundPrice),
+      GROUND_TO_HUB: { price: groundPrice, text: ground.text || "" },
+      PRICES_UPDATED: json.updated || null,
+      list,
+    };
   }
 
   /* ---------- Валюти ---------- */
@@ -281,5 +346,6 @@
     calculateTrip,
     calculateMinimum,
     roundBreakdown,
+    normalizeSiteData,
   });
 })(typeof window !== "undefined" ? window : globalThis);
